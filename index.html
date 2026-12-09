@@ -46,6 +46,17 @@
   .card .name { font-family: var(--mono); font-size: 13px; color: var(--accent); overflow-wrap: anywhere; padding-right: 26px; }
   .card .ko { font-size: 14.5px; color: var(--dim); }
   .card .en { font-size: 12.5px; color: var(--faint); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card.word { gap: 8px; }
+  .card .mean { font-size: 15px; font-weight: 600; }
+  .card .like, .card .ex { font-size: 14px; color: var(--dim); background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+  .card .like b, .card .ex b { display: block; font-size: 12px; color: var(--accent); margin-bottom: 1px; }
+  .card .ex { background: none; border: 1px dashed var(--line); }
+  .map { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; text-align: center; }
+  .map .node { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; min-width: 120px; }
+  .map .node b { display: block; font-size: 15px; }
+  .map .node.me { border-color: var(--accent); }
+  .map .arrow { color: var(--faint); font-size: 20px; }
+  .map .stack { display: flex; flex-direction: column; gap: 8px; }
   .card .prompt { font-size: 13.5px; color: var(--dim); background: var(--bg); border-radius: 8px; padding: 8px 10px;
     white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   .card .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: auto; padding-top: 2px; }
@@ -266,6 +277,58 @@ window.T_TIPS = [
   ["먼저 질문 받기", "\"필요한 걸 먼저 물어봐 줘\"라고 하면 더 정확해져요."]
 ];
 
+// ⑦ 용어 풀이 (초등학생도 알아듣게): [낱말, 한 줄 뜻, 비유, 예시]
+window.T_GLOSSARY = [
+  ["Claude (클로드)", "말로 부탁하면 글, 자료, 프로그램을 만들어 주는 AI 도우미예요.",
+    "아주 똑똑하고 부지런한 도우미 친구 같아요. 다만 가끔 틀린 말도 하니까 꼭 확인해야 해요.",
+    "\"가정통신문 써 줘\", \"PPT 만들어 줘\"라고 말하면 만들어 줘요."],
+  ["부탁 문장 (프롬프트)", "Claude에게 보내는 말이에요.",
+    "요리사에게 주는 주문서 같아요. 누가 먹을지, 몇 인분인지 자세히 적을수록 원하는 요리가 나와요.",
+    "\"3학년이 볼 물의 순환 학습지, 문제 5개, 정답 포함\""],
+  ["스킬 (Skill)", "Claude가 어떤 일을 더 잘하도록 미리 적어 둔 설명서예요.",
+    "요리 레시피 카드 같아요. 레시피 카드가 있으면 처음 하는 요리도 맛있게 만들 수 있죠.",
+    "엑셀 스킬이 있으면 엑셀 파일을 더 깔끔하게 만들어요. 대부분은 Claude가 알아서 꺼내 써요."],
+  ["연결 앱 (커넥터)", "Claude가 구글 드라이브, 캘린더 같은 다른 앱을 쓸 수 있게 이어 주는 거예요.",
+    "Claude에게 다른 방 열쇠를 빌려주는 것과 같아요. 열쇠가 있으면 그 방에 있는 물건을 가져올 수 있어요.",
+    "구글 드라이브를 연결하면 \"지난 학기 계획서 찾아 줘\"가 돼요."],
+  ["MCP", "Claude 같은 AI와 여러 앱을 연결할 때 쓰는 약속(규칙)이에요.",
+    "USB-C 충전 구멍 같아요. 모양을 하나로 정해 두면 어떤 기계든 같은 줄로 꽂을 수 있죠.",
+    "구글, 노션, 피그마가 모두 MCP 모양으로 만들어서 Claude에 꽂을 수 있어요."],
+  ["플러그인", "스킬, 명령어, 연결 앱을 한 상자에 담은 묶음이에요.",
+    "학용품 선물 세트 같아요. 연필, 지우개, 자가 한 상자에 들어 있어요.",
+    "'디자인' 플러그인을 설치하면 디자인 관련 스킬 여러 개가 한꺼번에 들어와요."],
+  ["슬래시 명령어", "입력창에 / 를 치고 쓰는 짧은 명령이에요.",
+    "리모컨 단축 버튼 같아요. 길게 말하지 않아도 버튼 하나로 정해진 일을 해요.",
+    "/clear 를 치면 대화를 비우고 새로 시작해요. (Claude 앱의 Code 탭에서 써요)"],
+  ["API", "프로그램끼리 서로 부탁하고 대답을 주고받는 창구예요.",
+    "식당 주문 창구 같아요. 손님(프로그램)이 정해진 메뉴판대로 주문하면 주방(다른 프로그램)이 음식을 내줘요.",
+    "날씨 앱이 기상청 API에 \"오늘 날씨 알려 줘\"라고 물어보고 답을 받아 와요."],
+  ["API 키", "API 창구를 쓸 수 있는 나만의 비밀 출입증이에요.",
+    "도서관 회원카드 같아요. 남이 내 카드를 쓰면 내 이름으로 책을 빌리고, 돈이 드는 곳이면 내가 내야 해요.",
+    "절대 다른 사람에게 보여 주거나 메모에 적어 두지 마세요."],
+  ["채팅과 Code 탭", "Claude 앱에는 대화하는 '채팅'과 컴퓨터 파일을 다루는 'Code 탭'이 있어요.",
+    "채팅은 상담실, Code 탭은 작업실이에요. 작업실에서는 내 컴퓨터의 파일을 직접 만들고 고쳐요.",
+    "슬래시 명령어나 스킬 설치는 주로 Code 탭에서 해요."],
+  ["아티팩트", "Claude가 만들어 준 웹페이지, 게임, 그림 같은 결과물이에요.",
+    "Claude가 만든 작품을 걸어 두는 작은 전시판 같아요. 링크로 다른 사람에게 보여 줄 수 있어요.",
+    "\"수업용 타이머 만들어 줘\"라고 하면 바로 써 볼 수 있는 화면이 나와요."],
+  ["GitHub (깃허브)", "전 세계 사람들이 프로그램을 올려 두고 함께 쓰는 인터넷 창고예요.",
+    "커다란 공공 도서관 같아요. 누구나 책(프로그램)을 꽂아 두고, 다른 사람도 빌려 볼 수 있어요.",
+    "이 도구함도 GitHub에 올라가 있어요."],
+  ["저장소 (Repository)", "GitHub에서 프로젝트 하나를 담아 두는 폴더예요.",
+    "도서관 책장 한 칸 같아요. 한 칸에 한 가지 주제의 책을 모아 둬요.",
+    "anthropics/skills 는 'anthropics'라는 사람의 'skills'라는 책장이에요."],
+  ["별 (★)", "GitHub에서 \"이거 좋아요!\" 하고 누르는 표시예요.",
+    "유튜브 좋아요 같아요. 별이 많을수록 많은 사람이 좋아하고 쓴다는 뜻이에요.",
+    "별이 많다고 무조건 안전한 건 아니니 설치 전에 확인해요."],
+  ["오픈 소스", "만든 방법(코드)을 누구나 보고 쓸 수 있게 공개한 프로그램이에요.",
+    "레시피를 공개한 요리 같아요. 누구나 따라 만들고, 고쳐서 더 맛있게 할 수 있어요.",
+    "GitHub 인기 탭의 스킬 대부분이 오픈 소스예요."],
+  ["AI 착각 (할루시네이션)", "AI가 그럴듯하지만 틀린 말을 하는 거예요.",
+    "자신만만하게 길을 알려 줬는데 사실은 잘못된 길인 경우 같아요.",
+    "날짜, 숫자, 법·규정, 사람 이름은 꼭 직접 확인해요."]
+];
+
 </script>
 <script>
 const $ = s => document.querySelector(s);
@@ -288,6 +351,8 @@ T_SKILLS.forEach(([title, ko, st, ask, url]) =>
     copy: ask, url, copyLabel: st === "기본" ? "예시 문장 복사" : "설치 부탁 복사" }));
 T_CONNECTORS.forEach(([title, ko, ex]) =>
   items.push({ id: "c:" + title, type: "conn", title, ko, prompt: ex, copy: ex, copyLabel: "예시 문장 복사" }));
+T_GLOSSARY.forEach(([title, mean, like, ex]) =>
+  items.push({ id: "w:" + title, type: "word", title, ko: mean, like, ex }));
 const EVERYONE = ["대화", "생활", "자동화", "설정"];
 SLASH.forEach(([cmd, ko, cat]) =>
   items.push({ id: "cmd:" + cmd, type: "cmd", name: cmd, ko, src: cat, dev: !EVERYONE.includes(cat), copy: cmd, copyLabel: "복사", primary: true }));
@@ -311,12 +376,22 @@ async function loadTrend() {
 const mineItems = () => mine.map((m, i) => ({ id: "m:" + m.t, type: "mine", title: m.t, ko: m.d, prompt: m.p, src: m.c, copy: m.p || m.t, idx: i, primary: true, copyLabel: "복사" }));
 
 const TABS = [
-  ["home", "시작하기"], ["prompt", "업무별 부탁 문장"], ["build", "부탁 문장 만들기"], ["skill", "추천 기능"],
+  ["home", "시작하기"], ["word", "용어 풀이"], ["prompt", "업무별 부탁 문장"], ["build", "부탁 문장 만들기"], ["skill", "추천 기능"],
   ["conn", "연결 앱"], ["cmd", "슬래시 명령어"], ["gh", "GitHub 인기"], ["mine", "내 메모"],
 ];
 
 // ── 그리기 ────────────────────────────────────────────────
+function wordCard(it) {
+  const fav = favs.has(it.id);
+  return `<div class="card word">
+    <button class="fav ${fav ? "on" : ""}" data-fav="${esc(it.id)}" title="즐겨찾기">${fav ? "★" : "☆"}</button>
+    <div class="title">${esc(it.title)}</div>
+    <div class="mean">${esc(it.ko)}</div>
+    <div class="like"><b>쉽게 말하면</b>${esc(it.like)}</div>
+    <div class="ex"><b>예를 들면</b>${esc(it.ex)}</div></div>`;
+}
 function card(it) {
+  if (it.type === "word") return wordCard(it);
   const fav = favs.has(it.id);
   const acts = [];
   if (it.type === "prompt") acts.push(`<button class="btn primary" data-copy="${esc(it.copy)}">복사</button>`);
@@ -342,13 +417,14 @@ function card(it) {
 const sec = (title, list, hint = "") => list.length
   ? `<section><h2>${esc(title)} <span class="n">${list.length}</span></h2>${hint ? `<p class="hint">${hint}</p>` : ""}<div class="grid">${list.map(card).join("")}</div></section>` : "";
 const matches = it => !q || q.toLowerCase().split(/\s+/).every(w =>
-  [it.title, it.name, it.ko, it.en, it.prompt, it.src].join(" ").toLowerCase().includes(w));
+  [it.title, it.name, it.ko, it.en, it.prompt, it.src, it.like, it.ex].join(" ").toLowerCase().includes(w));
 
 function homeHtml() {
   const f = items.concat(mineItems()).filter(x => favs.has(x.id));
   return `<div class="hero">
       <h2>Claude에게 일을 잘 부탁하는 방법을 모았어요</h2>
-      <p>카드의 <b>복사</b>를 누르고 Claude 입력창에 붙여 넣으세요. <b>[대괄호]</b>는 내 상황에 맞게 바꿔 쓰는 빈칸이에요.</p>
+      <p>카드의 <b>복사</b>를 누르고 Claude 입력창에 붙여 넣으세요. <b>[대괄호]</b>는 내 상황에 맞게 바꿔 쓰는 빈칸이에요.
+        스킬, MCP, API 같은 말이 낯설다면 <button class="btn" data-tab="word" style="vertical-align:middle">용어 풀이 보기</button></p>
       <div class="steps">
         <div class="step"><b>1. 고르기</b>업무별 부탁 문장이나 추천 기능에서 필요한 걸 찾아요.</div>
         <div class="step"><b>2. 복사·붙여 넣기</b>Claude 입력창에 붙여 넣고 [빈칸]을 채워요.</div>
@@ -406,10 +482,23 @@ function render() {
   let h = "";
   if (q) {
     const all = items.concat(mineItems()).filter(matches);
-    const names = { prompt: "업무별 부탁 문장", skill: "추천 기능", conn: "연결 앱", cmd: "슬래시 명령어", gh: "GitHub 인기", trend: "새로 뜨는 저장소", mine: "내 메모" };
+    const names = { word: "용어 풀이", prompt: "업무별 부탁 문장", skill: "추천 기능", conn: "연결 앱", cmd: "슬래시 명령어", gh: "GitHub 인기", trend: "새로 뜨는 저장소", mine: "내 메모" };
     for (const [t, n] of Object.entries(names)) h += sec(n, all.filter(x => x.type === t));
     if (!all.length) h = `<div class="empty">"${esc(q)}"에 맞는 게 없어요. 다른 말로 찾아보세요.</div>`;
   } else if (tab === "home") h = homeHtml();
+  else if (tab === "word") {
+    h += `<section><h2>한눈에 보기</h2><p class="hint">선생님이 부탁하면 Claude가 스킬과 연결 앱을 꺼내 써서 결과물을 만들어요.</p>
+      <div class="box"><div class="map">
+        <div class="node me"><b>선생님</b>부탁 문장</div><div class="arrow">→</div>
+        <div class="node me"><b>Claude</b>AI 도우미</div><div class="arrow">→</div>
+        <div class="stack">
+          <div class="node"><b>스킬</b>레시피 카드</div>
+          <div class="node"><b>연결 앱 (MCP)</b>다른 앱 열쇠</div>
+        </div><div class="arrow">→</div>
+        <div class="node"><b>결과물</b>워드·PPT·웹페이지</div>
+      </div></div></section>`;
+    h += sec("낱말 풀이", items.filter(x => x.type === "word"), "Claude를 쓰다 보면 나오는 낱말을 쉽게 풀었어요.");
+  }
   else if (tab === "prompt") {
     const cats = [...new Set(T_PROMPTS.map(p => p[0]))];
     cats.forEach((c, i) => h += sec(c, items.filter(x => x.type === "prompt" && x.src === c),
@@ -433,7 +522,7 @@ function render() {
     h += sec("인기 MCP", g.filter(x => x.src === "MCP"));
     const t = items.filter(x => x.type === "trend");
     const note = trendInfo ? `최근 ${Math.round(trendInfo.days / 30)}개월 안에 새로 나와 별을 많이 받은 저장소를 <b>매주 월요일 자동으로</b> 모아요 (마지막 갱신: ${esc(trendInfo.updated)}).
-      한국어 설명은 자동 번역이라 조금 어색할 수 있고, 아래 작은 글씨가 GitHub 원문이에요. 누구나 올릴 수 있는 곳이라, 설치하기 전에 믿을 만한지 꼭 확인하세요.` : "";
+      아래 작은 글씨가 GitHub 원문이에요. 막 들어온 저장소는 한국어 설명이 붙기 전까지 영어로 보여요. 누구나 올릴 수 있는 곳이라, 설치하기 전에 믿을 만한지 꼭 확인하세요.` : "";
     h += sec("새로 뜨는 스킬", t.filter(x => x.src === "스킬"), note);
     h += sec("새로 뜨는 MCP", t.filter(x => x.src === "MCP"));
   } else if (tab === "mine") {
