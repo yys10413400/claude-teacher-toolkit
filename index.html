@@ -522,7 +522,7 @@ function render() {
     h += sec("인기 MCP", g.filter(x => x.src === "MCP"));
     const t = items.filter(x => x.type === "trend");
     const note = trendInfo ? `최근 ${Math.round(trendInfo.days / 30)}개월 안에 새로 나와 별을 많이 받은 저장소를 <b>매주 월요일 자동으로</b> 모아요 (마지막 갱신: ${esc(trendInfo.updated)}).
-      아래 작은 글씨가 GitHub 원문이에요. 막 들어온 저장소는 한국어 설명이 붙기 전까지 영어로 보여요. 누구나 올릴 수 있는 곳이라, 설치하기 전에 믿을 만한지 꼭 확인하세요.` : "";
+      아래 작은 글씨가 GitHub 원문이에요. 새로 들어온 저장소는 구글 자동 번역이라 말이 조금 어색할 수 있어요. 누구나 올릴 수 있는 곳이라, 설치하기 전에 믿을 만한지 꼭 확인하세요.` : "";
     h += sec("새로 뜨는 스킬", t.filter(x => x.src === "스킬"), note);
     h += sec("새로 뜨는 MCP", t.filter(x => x.src === "MCP"));
   } else if (tab === "mine") {

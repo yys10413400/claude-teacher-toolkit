@@ -6,6 +6,7 @@ GitHub Actions(.github/workflows/trending.yml)가 매주 자동으로 실행해�
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -68,37 +69,28 @@ def search(q):
         return json.load(r)["items"]
 
 
+def google_ko(text):
+    """구글 번역(키 없이 쓰는 무료 주소)으로 영어를 한국어로 바꿔요."""
+    url = "https://translate.googleapis.com/translate_a/single?" + urllib.parse.urlencode(
+        {"client": "gtx", "sl": "auto", "tl": "ko", "dt": "t", "q": text})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    return "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
+
+
 def translate(todo):
-    """영어 설명을 한국어로 바꿔요. 저장소 Secrets 에 ANTHROPIC_API_KEY 가 있으면 Claude API를 써요.
-    키가 없거나 실패하면 빈 결과를 돌려주고, 그 저장소는 영어 설명 그대로 보여요."""
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    if not todo:
-        return {}
-    if not key:
-        print("ANTHROPIC_API_KEY 가 없어서 새 저장소", len(todo), "개는 영어 설명 그대로 둘게요.")
-        return {}
-    prompt = (
-        "다음은 GitHub 저장소 설명이에요. 한국 초·중·고 선생님이 읽기 쉽게, 각각 한국어 한 문장(60자 안팎)으로 "
-        "쉽게 바꿔 줘. 전문 용어는 풀어서 쓰고, 저장소 이름은 빼고, 과장하지 마. "
-        "저장소 이름을 키로, 한국어 설명을 값으로 하는 JSON 객체만 답해 줘.\n\n"
-        + json.dumps(todo, ensure_ascii=False, indent=1))
-    body = json.dumps({"model": "claude-haiku-5-5", "max_tokens": 4000,
-                       "messages": [{"role": "user", "content": prompt}]}).encode()
-    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
-        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
-    raw = ""
-    try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            raw = r.read().decode("utf-8", "replace")
-        text = "".join(b.get("text", "") for b in json.loads(raw).get("content", []))
-        text = text[text.find("{"): text.rfind("}") + 1]   # ```json 같은 감싸는 글자는 떼어 내요
-        out = json.loads(text)
-        return {k: str(v).strip() for k, v in out.items() if k in todo and str(v).strip()}
-    except urllib.error.HTTPError as e:
-        print("번역 실패 (영어 그대로 둘게요):", e.code, e.read().decode("utf-8", "replace")[:300])
-    except Exception as e:
-        print("번역 실패 (영어 그대로 둘게요):", e, raw[:300])
-    return {}
+    """새 저장소 설명만 구글 번역으로 바꿔요. 실패한 것은 영어 설명 그대로 보여요."""
+    out = {}
+    for repo, desc in todo.items():
+        try:
+            ko = google_ko(desc)
+            if ko:
+                out[repo] = ko
+        except Exception as e:
+            print("번역 실패 (영어 그대로 둘게요):", repo, e)
+        time.sleep(0.5)  # 너무 빨리 여러 번 묻지 않게
+    return out
 
 
 def main():

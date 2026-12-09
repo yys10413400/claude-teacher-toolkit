@@ -13,7 +13,6 @@
  "kaomei/stickman-video-director": "대본을 넣으면 졸라맨 애니메이션 영상으로 만들어 주는 스킬. 20가지 이상 스타일, 목소리·자막·효과음 포함",
  "oomol-lab/open-connector": "1700개가 넘는 온라인 서비스를 AI와 연결해 주는 관문 (MCP 포함)",
  "patch-gg/pixelfx": "코드로 만든 픽셀 아트 효과 244가지와, 나만의 효과를 만드는 Claude 스킬",
- "punkpeye/awesome-remote-mcp-servers": "인터넷으로 바로 연결해 쓰는 MCP 서버 모음",
  "sandbox-quantum/switch": "슬랙·팀즈·디스코드·텔레그램에서 Claude Code 같은 AI를 팀원처럼 쓰게 해 주는 도구",
  "tangency-labs/solidcraft": "무료 3D 설계(CAD) 프로그램. MCP로 AI가 직접 3D 모델을 만들 수 있어요",
  "totec448-spec/chat-on-steroids": "ChatGPT에 MCP 기능과 크롬 연결, 여러 AI가 나눠 일하는 기능을 더해 주는 도구",
