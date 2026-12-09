@@ -1,0 +1,130 @@
+{
+ "updated": "2026-12-09",
+ "days": 180,
+ "items": {
+  "스킬": [
+   {
+    "repo": "heydamir/unslop",
+    "desc": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
+    "stars": 27855,
+    "created": "2026-10-29"
+   },
+   {
+    "repo": "Vincentwei1021/video-shotcraft",
+    "desc": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) ",
+    "stars": 25917,
+    "created": "2026-07-19"
+   },
+   {
+    "repo": "kajisho5/ffmpeg-skill",
+    "desc": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No clou",
+    "stars": 15279,
+    "created": "2026-09-03"
+   },
+   {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "desc": "Make games with your AI coding agent: 79 game-dev skills and a router for Godot, Unity, Unreal, Roblox, three.js, Phaser and 6 more engines. Checked on the real engines.",
+    "stars": 14002,
+    "created": "2026-06-24"
+   },
+   {
+    "repo": "genspark-ai/genoffice",
+    "desc": "Free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML editors with a built-in AI agent, plus a `genoffice` CLI and agent skill so Claude Code, Codex and Cursor can create and",
+    "stars": 13591,
+    "created": "2026-07-31"
+   },
+   {
+    "repo": "Jakeschincariol/instagram-agent-skill",
+    "desc": "Thirteen Claude skills that run an Instagram account: Reels off 26 scored hook formulas, a viral research skill, a caption linter, and a humanizer. Free, MIT.",
+    "stars": 12721,
+    "created": "2026-09-13"
+   },
+   {
+    "repo": "patch-gg/pixelfx",
+    "desc": "244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own.",
+    "stars": 11943,
+    "created": "2026-10-30"
+   },
+   {
+    "repo": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+    "desc": "Claude skills for SEO audits, keyword research, rank tracking, and AI referral analysis using the Ryze AI MCP connector.",
+    "stars": 11764,
+    "created": "2026-08-29"
+   },
+   {
+    "repo": "kaomei/stickman-video-director",
+    "desc": "AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT).",
+    "stars": 10654,
+    "created": "2026-08-03"
+   },
+   {
+    "repo": "Jakeschincariol/youtube-agent-skill",
+    "desc": "Eleven Claude skills that run a YouTube channel: scripts off 21 hook formulas with a scored hook, title and thumbnail linted as one pairing, an edit decision list from your transcript, a retention rea",
+    "stars": 9320,
+    "created": "2026-09-16"
+   }
+  ],
+  "MCP": [
+   {
+    "repo": "xerj-org/xerj",
+    "desc": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory a",
+    "stars": 26473,
+    "created": "2026-06-30"
+   },
+   {
+    "repo": "tangency-labs/solidcraft",
+    "desc": "SolidCraft: an open-source parametric 3D CAD application built in pure Rust. Desktop, web, and automation through MCP.",
+    "stars": 20609,
+    "created": "2026-10-07"
+   },
+   {
+    "repo": "wrong-nebula/sculta",
+    "desc": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+    "stars": 14187,
+    "created": "2026-12-02"
+   },
+   {
+    "repo": "arjun988/blender-skills",
+    "desc": "94 specialist Blender skills for Cursor, Claude Code, Kiro & Codex -> MCP-powered production pipeline from blockout to engine export.",
+    "stars": 6422,
+    "created": "2026-07-05"
+   },
+   {
+    "repo": "oomol-lab/open-connector",
+    "desc": "Open-source auth gateway connecting 1700+ SaaS providers to AI agents through SDK, CLI, MCP, HTTP, and OpenAPI.",
+    "stars": 6365,
+    "created": "2026-06-29"
+   },
+   {
+    "repo": "AhmadHassan-BTed/Jantt",
+    "desc": "Free, open-source Gantt charts and roadmaps with built-in AI. No code, no paywalls: plan timelines, Kanban, dependencies, and budgets offline or in free cloud rooms, import/export MS Project and P6, o",
+    "stars": 6232,
+    "created": "2026-08-28"
+   },
+   {
+    "repo": "totec448-spec/chat-on-steroids",
+    "desc": "Cross-platform local MCP capabilities for ChatGPT with Chrome integration, Goal, Compact & Resume, and durable multi-agent workflows.",
+    "stars": 5919,
+    "created": "2026-08-22"
+   },
+   {
+    "repo": "sandbox-quantum/switch",
+    "desc": "Open-source AI teammates in Slack, Teams, Discord, Telegram and Mattermost. Bring Claude Code, Codex, Gemini (Antigravity), Cursor, GitHub Copilot or your own agent on any model, and connect them to G",
+    "stars": 5274,
+    "created": "2026-07-16"
+   },
+   {
+    "repo": "punkpeye/awesome-remote-mcp-servers",
+    "desc": "A collection of remote MCP servers.",
+    "stars": 5236,
+    "created": "2026-09-08"
+   },
+   {
+    "repo": "XinaTian/MROffice",
+    "desc": "MR Office is now part of MRNote → github.com/mrnote-ai/MRNote. The open-source editors closest to Microsoft Office (documents, spreadsheets, presentations, PDF, code) continue there with the MRNote AI",
+    "stars": 5111,
+    "created": "2026-11-10"
+   }
+  ]
+ }
+}

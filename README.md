@@ -10,4 +10,8 @@ Claude에게 일을 잘 부탁하는 방법을 모은 선생님용 페이지예�
 - 개인정보·안전 체크리스트
 - 즐겨찾기와 내 메모 (각자 브라우저에만 저장돼요)
 
+- 새로 뜨는 스킬·MCP: 매주 월요일 GitHub Actions가 자동으로 찾아 `trending.json`을 바꿔요 (`scripts/update_trending.py`)
+
 `index.html` 한 파일이라 내려받아서 더블클릭해도 열려요.
+
+`index.html`은 비공개 저장소 claude-dashboard 의 `build_teacher.py`로 만들어요. 여기서 직접 고치지 마세요.

@@ -293,6 +293,20 @@ SLASH.forEach(([cmd, ko, cat]) =>
 GITHUB.forEach(g =>
   items.push({ id: "gh:" + g.repo, type: "gh", title: g.title, name: g.repo, ko: g.ko.replace(/\s*\([^)]*(설치|출처)[^)]*\)/g, ""),
     src: g.kind, url: "https://github.com/" + g.repo, copy: `이 저장소 스킬 설치해 줘: https://github.com/${g.repo}`, copyLabel: "설치 부탁 복사" }));
+// 매주 자동으로 모으는 "새로 뜨는 저장소" (공개 페이지의 trending.json)
+const TREND_URL = "https://yys10413400.github.io/claude-teacher-toolkit/trending.json";
+let trendInfo = null;
+async function loadTrend() {
+  try {
+    const r = await fetch(TREND_URL, { cache: "no-cache" }); if (!r.ok) return;
+    const d = await r.json(); trendInfo = d;
+    for (const [kind, list] of Object.entries(d.items || {})) list.forEach(t =>
+      items.push({ id: "t:" + t.repo, type: "trend", title: t.repo.split("/")[1], name: t.repo, ko: t.desc, src: kind,
+        stars: t.stars, auto: true, url: "https://github.com/" + t.repo,
+        copy: `이 저장소 스킬 설치해 줘: https://github.com/${t.repo}`, copyLabel: "설치 부탁 복사" }));
+    if (tab === "gh" || q) render();
+  } catch { /* 인터넷이 안 되면 조용히 넘어가요 */ }
+}
 const mineItems = () => mine.map((m, i) => ({ id: "m:" + m.t, type: "mine", title: m.t, ko: m.d, prompt: m.p, src: m.c, copy: m.p || m.t, idx: i, primary: true, copyLabel: "복사" }));
 
 const TABS = [
@@ -310,6 +324,8 @@ function card(it) {
   if (it.type === "mine") acts.push(`<button class="btn" data-del="${it.idx}">삭제</button>`);
   const chips = [];
   if (it.type === "gh") chips.push(`<span class="chip star" data-stars="${esc(it.name)}">★ …</span>`);
+  if (it.stars != null) chips.push(`<span class="chip star">★ ${fmt(it.stars)}</span>`);
+  if (it.auto) chips.push(`<span class="chip">자동 수집</span>`);
   if (it.ok) chips.push(`<span class="chip ok">기본으로 들어 있음</span>`);
   if (it.src) chips.push(`<span class="chip ${it.src === "설치 필요" ? "warn" : ""}">${esc(it.src)}</span>`);
   return `<div class="card">
@@ -388,7 +404,7 @@ function render() {
   let h = "";
   if (q) {
     const all = items.concat(mineItems()).filter(matches);
-    const names = { prompt: "업무별 부탁 문장", skill: "추천 기능", conn: "연결 앱", cmd: "슬래시 명령어", gh: "GitHub 인기", mine: "내 메모" };
+    const names = { prompt: "업무별 부탁 문장", skill: "추천 기능", conn: "연결 앱", cmd: "슬래시 명령어", gh: "GitHub 인기", trend: "새로 뜨는 저장소", mine: "내 메모" };
     for (const [t, n] of Object.entries(names)) h += sec(n, all.filter(x => x.type === t));
     if (!all.length) h = `<div class="empty">"${esc(q)}"에 맞는 게 없어요. 다른 말로 찾아보세요.</div>`;
   } else if (tab === "home") h = homeHtml();
@@ -413,6 +429,11 @@ function render() {
     h += sec("인기 스킬", g.filter(x => x.src === "스킬"), "GitHub에서 별(★)을 많이 받은 저장소예요. 별 개수는 실시간으로 불러와요. 대부분 코딩·디자인용이고, 설치는 Claude 앱의 Code 탭에서 해요.");
     h += sec("모음집·도구 (여기서 더 찾기)", g.filter(x => x.src !== "스킬" && x.src !== "MCP"));
     h += sec("인기 MCP", g.filter(x => x.src === "MCP"));
+    const t = items.filter(x => x.type === "trend");
+    const note = trendInfo ? `최근 ${Math.round(trendInfo.days / 30)}개월 안에 새로 나와 별을 많이 받은 저장소를 <b>매주 월요일 자동으로</b> 모아요 (마지막 갱신: ${esc(trendInfo.updated)}).
+      설명은 GitHub 원문이에요. 누구나 올릴 수 있는 곳이라, 설치하기 전에 믿을 만한지 꼭 확인하세요.` : "";
+    h += sec("새로 뜨는 스킬", t.filter(x => x.src === "스킬"), note);
+    h += sec("새로 뜨는 MCP", t.filter(x => x.src === "MCP"));
   } else if (tab === "mine") {
     h += `<form class="add" id="addForm">
       <select name="c"><option>부탁 문장</option><option>팁</option><option>수업</option><option>업무</option><option>기타</option></select>
@@ -488,6 +509,7 @@ document.addEventListener("submit", e => {
 });
 $("#q").addEventListener("input", e => { q = e.target.value.trim(); render(); });
 render();
+loadTrend();
 </script>
 </body>
 </html>
