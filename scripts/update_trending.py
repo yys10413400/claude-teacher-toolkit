@@ -6,6 +6,7 @@ GitHub Actions(.github/workflows/trending.yml)가 매주 자동으로 실행해�
 import json
 import os
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -78,18 +79,23 @@ def translate(todo):
         "저장소 이름을 키로, 한국어 설명을 값으로 하는 JSON 객체만 답해 줘.\n\n"
         + json.dumps(todo, ensure_ascii=False, indent=1))
     body = json.dumps({"model": "openai/gpt-4.1-mini", "temperature": 0.2,
-                       "response_format": {"type": "json_object"},
                        "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://models.github.ai/inference/chat/completions", data=body, headers={
         "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Content-Type": "application/json",
         "Accept": "application/json"})
+    raw = ""
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
-            out = json.loads(json.load(r)["choices"][0]["message"]["content"])
+            raw = r.read().decode("utf-8", "replace")
+        text = json.loads(raw)["choices"][0]["message"]["content"] or ""
+        text = text[text.find("{"): text.rfind("}") + 1]   # ```json 같은 감싸는 글자는 떼어 내요
+        out = json.loads(text)
         return {k: str(v).strip() for k, v in out.items() if k in todo and str(v).strip()}
+    except urllib.error.HTTPError as e:
+        print("번역 실패 (영어 그대로 둘게요):", e.code, e.read().decode("utf-8", "replace")[:300])
     except Exception as e:
-        print("번역 실패 (영어 그대로 둘게요):", e)
-        return {}
+        print("번역 실패 (영어 그대로 둘게요):", e, raw[:300])
+    return {}
 
 
 def main():
