@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "trending.json"
+KO_CACHE = ROOT / "ko-cache.json"   # 한 번 번역한 설명은 여기 저장해 두고 다시 써요
 DAYS = 180        # 최근 이 기간 안에 만들어진 저장소만
 MIN_STARS = 100   # 별이 이보다 적으면 빼요
 PER_KIND = 10     # 분류마다 몇 개 보여 줄지
@@ -66,6 +67,31 @@ def search(q):
         return json.load(r)["items"]
 
 
+def translate(todo):
+    """영어 설명을 한국어로 바꿔요. GitHub Actions 안에서는 GitHub Models(무료)를 써요.
+    실패하면 빈 결과를 돌려주고, 그 저장소는 영어 설명 그대로 보여요."""
+    if not todo or not os.environ.get("GITHUB_TOKEN"):
+        return {}
+    prompt = (
+        "다음은 GitHub 저장소 설명이에요. 한국 초·중·고 선생님이 읽기 쉽게, 각각 한국어 한 문장(60자 안팎)으로 "
+        "쉽게 바꿔 줘. 전문 용어는 풀어서 쓰고, 저장소 이름은 빼고, 과장하지 마. "
+        "저장소 이름을 키로, 한국어 설명을 값으로 하는 JSON 객체만 답해 줘.\n\n"
+        + json.dumps(todo, ensure_ascii=False, indent=1))
+    body = json.dumps({"model": "openai/gpt-4.1-mini", "temperature": 0.2,
+                       "response_format": {"type": "json_object"},
+                       "messages": [{"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request("https://models.github.ai/inference/chat/completions", data=body, headers={
+        "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Content-Type": "application/json",
+        "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            out = json.loads(json.load(r)["choices"][0]["message"]["content"])
+        return {k: str(v).strip() for k, v in out.items() if k in todo and str(v).strip()}
+    except Exception as e:
+        print("번역 실패 (영어 그대로 둘게요):", e)
+        return {}
+
+
 def main():
     # 페이지에 이미 한국어 설명과 함께 들어 있는 추천 저장소는 빼요.
     html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -95,6 +121,17 @@ def main():
             if len(picks) >= PER_KIND:
                 break
         result[kind] = picks
+
+    # 한국어 설명 붙이기: 저장해 둔 번역을 먼저 쓰고, 새 저장소만 번역해요.
+    cache = json.loads(KO_CACHE.read_text(encoding="utf-8")) if KO_CACHE.exists() else {}
+    todo = {p["repo"]: p["desc"] for picks in result.values() for p in picks if p["repo"] not in cache and p["desc"]}
+    cache.update(translate(todo))
+    for picks in result.values():
+        for p in picks:
+            if cache.get(p["repo"]):
+                p["ko"] = cache[p["repo"]]
+    KO_CACHE.write_text(json.dumps(dict(sorted(cache.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("한국어 설명:", sum("ko" in p for picks in result.values() for p in picks), "/", sum(map(len, result.values())))
 
     if not any(result.values()):
         raise SystemExit("하나도 찾지 못해서 trending.json 을 바꾸지 않았어요.")

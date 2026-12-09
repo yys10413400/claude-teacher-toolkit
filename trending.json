@@ -2,29 +2,29 @@
  "updated": "2026-12-09",
  "days": 180,
  "stars": {
-  "anthropics/skills": 206001,
-  "obra/superpowers": 335099,
-  "affaan-m/ECC": 319649,
+  "anthropics/skills": 206002,
+  "obra/superpowers": 335100,
+  "affaan-m/ECC": 319650,
   "multica-ai/andrej-karpathy-skills": 239516,
-  "nextlevelbuilder/ui-ux-pro-max-skill": 161273,
+  "nextlevelbuilder/ui-ux-pro-max-skill": 161274,
   "vercel-labs/agent-skills": 35685,
   "zarazhangrui/frontend-slides": 34125,
-  "K-Dense-AI/scientific-agent-skills": 60010,
+  "K-Dense-AI/scientific-agent-skills": 60011,
   "remotion-dev/skills": 9029,
   "CloudAI-X/threejs-skills": 5012,
   "trailofbits/skills": 8722,
-  "vercel-labs/skills": 42875,
+  "vercel-labs/skills": 42876,
   "anthropics/claude-plugins-official": 49459,
   "wshobson/agents": 43367,
   "davila7/claude-code-templates": 34910,
   "ComposioHQ/awesome-claude-skills": 81278,
-  "VoltAgent/awesome-agent-skills": 37933,
-  "hesreallyhim/awesome-claude-code": 59690,
+  "VoltAgent/awesome-agent-skills": 37934,
+  "hesreallyhim/awesome-claude-code": 59691,
   "travisvn/awesome-claude-skills": 16041,
   "punkpeye/awesome-mcp-servers": 98963,
   "modelcontextprotocol/servers": 92666,
-  "upstash/context7": 66137,
-  "ChromeDevTools/chrome-devtools-mcp": 62338,
+  "upstash/context7": 66138,
+  "ChromeDevTools/chrome-devtools-mcp": 62341,
   "microsoft/playwright-mcp": 40798,
   "github/github-mcp-server": 35085
  },
@@ -33,124 +33,144 @@
    {
     "repo": "heydamir/unslop",
     "desc": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
-    "stars": 27855,
-    "created": "2026-10-29"
+    "stars": 27857,
+    "created": "2026-10-29",
+    "ko": "AI가 만든 티 나는 화면을 사람이 디자인한 것처럼 다듬어 주는 Claude 스킬"
    },
    {
     "repo": "Vincentwei1021/video-shotcraft",
     "desc": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) ",
     "stars": 25917,
-    "created": "2026-07-19"
+    "created": "2026-07-19",
+    "ko": "영화 같은 제품 홍보 영상을 만드는 영상 스킬. 장면 레시피 124개, 움직임 미리보기, 음악 박자 맞추기, 효과음 기능"
    },
    {
     "repo": "kajisho5/ffmpeg-skill",
     "desc": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No clou",
-    "stars": 15279,
-    "created": "2026-09-03"
+    "stars": 15281,
+    "created": "2026-09-03",
+    "ko": "AI가 쓰는 내 컴퓨터용 영상 편집 도구 41가지. 자르기, 자막, 화면 비율 바꾸기, 소리 크기 맞추기, 플랫폼별 내보내기"
    },
    {
     "repo": "gamedev-skills/awesome-gamedev-agent-skills",
     "desc": "Make games with your AI coding agent: 79 game-dev skills and a router for Godot, Unity, Unreal, Roblox, three.js, Phaser and 6 more engines. Checked on the real engines.",
-    "stars": 14004,
-    "created": "2026-06-24"
+    "stars": 14006,
+    "created": "2026-06-24",
+    "ko": "AI와 함께 게임 만들기. 고도·유니티·로블록스·three.js 등 여러 게임 엔진용 스킬 79개"
    },
    {
     "repo": "genspark-ai/genoffice",
     "desc": "Free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML editors with a built-in AI agent, plus a `genoffice` CLI and agent skill so Claude Code, Codex and Cursor can create and",
-    "stars": 13591,
-    "created": "2026-07-31"
+    "stars": 13593,
+    "created": "2026-07-31",
+    "ko": "무료 AI 오피스. 문서·시트·슬라이드·PDF 편집기와, Claude가 이런 파일을 만들 수 있게 해 주는 스킬"
    },
    {
     "repo": "Jakeschincariol/instagram-agent-skill",
     "desc": "Thirteen Claude skills that run an Instagram account: Reels off 26 scored hook formulas, a viral research skill, a caption linter, and a humanizer. Free, MIT.",
     "stars": 12721,
-    "created": "2026-09-13"
+    "created": "2026-09-13",
+    "ko": "인스타그램 계정 운영용 Claude 스킬 13개. 릴스 첫마디 공식, 유행 조사, 글 다듬기"
    },
    {
     "repo": "patch-gg/pixelfx",
     "desc": "244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own.",
     "stars": 11944,
-    "created": "2026-10-30"
+    "created": "2026-10-30",
+    "ko": "코드로 만든 픽셀 아트 효과 244가지와, 나만의 효과를 만드는 Claude 스킬"
    },
    {
     "repo": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
     "desc": "Claude skills for SEO audits, keyword research, rank tracking, and AI referral analysis using the Ryze AI MCP connector.",
     "stars": 11764,
-    "created": "2026-08-29"
+    "created": "2026-08-29",
+    "ko": "검색 노출 점검, 키워드 조사, 검색 순위 추적용 Claude 스킬"
    },
    {
     "repo": "kaomei/stickman-video-director",
     "desc": "AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT).",
-    "stars": 10654,
-    "created": "2026-08-03"
+    "stars": 10656,
+    "created": "2026-08-03",
+    "ko": "대본을 넣으면 졸라맨 애니메이션 영상으로 만들어 주는 스킬. 20가지 이상 스타일, 목소리·자막·효과음 포함"
    },
    {
     "repo": "Jakeschincariol/youtube-agent-skill",
     "desc": "Eleven Claude skills that run a YouTube channel: scripts off 21 hook formulas with a scored hook, title and thumbnail linted as one pairing, an edit decision list from your transcript, a retention rea",
-    "stars": 9320,
-    "created": "2026-09-16"
+    "stars": 9322,
+    "created": "2026-09-16",
+    "ko": "유튜브 채널 운영용 Claude 스킬 11개. 대본, 제목·썸네일 점검, 편집 목록 만들기"
    }
   ],
   "MCP": [
    {
     "repo": "xerj-org/xerj",
     "desc": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory a",
-    "stars": 26476,
-    "created": "2026-06-30"
+    "stars": 26490,
+    "created": "2026-06-30",
+    "ko": "코드·문서·PDF 등을 빠르게 찾아 주는 AI 검색 엔진이자 MCP 서버"
    },
    {
     "repo": "tangency-labs/solidcraft",
     "desc": "SolidCraft: an open-source parametric 3D CAD application built in pure Rust. Desktop, web, and automation through MCP.",
-    "stars": 20609,
-    "created": "2026-10-07"
+    "stars": 20610,
+    "created": "2026-10-07",
+    "ko": "무료 3D 설계(CAD) 프로그램. MCP로 AI가 직접 3D 모델을 만들 수 있어요"
    },
    {
     "repo": "wrong-nebula/sculta",
     "desc": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
-    "stars": 14188,
-    "created": "2026-12-02"
+    "stars": 14195,
+    "created": "2026-12-02",
+    "ko": "AI가 쓰는 가벼운 3D 모델링 엔진 (MCP 서버 포함)"
    },
    {
     "repo": "arjun988/blender-skills",
     "desc": "94 specialist Blender skills for Cursor, Claude Code, Kiro & Codex -> MCP-powered production pipeline from blockout to engine export.",
-    "stars": 6422,
-    "created": "2026-07-05"
+    "stars": 6423,
+    "created": "2026-07-05",
+    "ko": "블렌더(3D 프로그램)용 전문 스킬 94개. 밑그림부터 게임 엔진 내보내기까지"
    },
    {
     "repo": "oomol-lab/open-connector",
     "desc": "Open-source auth gateway connecting 1700+ SaaS providers to AI agents through SDK, CLI, MCP, HTTP, and OpenAPI.",
     "stars": 6365,
-    "created": "2026-06-29"
+    "created": "2026-06-29",
+    "ko": "1700개가 넘는 온라인 서비스를 AI와 연결해 주는 관문 (MCP 포함)"
    },
    {
     "repo": "AhmadHassan-BTed/Jantt",
     "desc": "Free, open-source Gantt charts and roadmaps with built-in AI. No code, no paywalls: plan timelines, Kanban, dependencies, and budgets offline or in free cloud rooms, import/export MS Project and P6, o",
     "stars": 6232,
-    "created": "2026-08-28"
+    "created": "2026-08-28",
+    "ko": "AI가 들어 있는 무료 일정표(간트 차트)·로드맵 도구. 칸반, 예산 관리, 오프라인 사용 가능"
    },
    {
     "repo": "totec448-spec/chat-on-steroids",
     "desc": "Cross-platform local MCP capabilities for ChatGPT with Chrome integration, Goal, Compact & Resume, and durable multi-agent workflows.",
     "stars": 5919,
-    "created": "2026-08-22"
+    "created": "2026-08-22",
+    "ko": "ChatGPT에 MCP 기능과 크롬 연결, 여러 AI가 나눠 일하는 기능을 더해 주는 도구"
    },
    {
     "repo": "sandbox-quantum/switch",
     "desc": "Open-source AI teammates in Slack, Teams, Discord, Telegram and Mattermost. Bring Claude Code, Codex, Gemini (Antigravity), Cursor, GitHub Copilot or your own agent on any model, and connect them to G",
     "stars": 5274,
-    "created": "2026-07-16"
+    "created": "2026-07-16",
+    "ko": "슬랙·팀즈·디스코드·텔레그램에서 Claude Code 같은 AI를 팀원처럼 쓰게 해 주는 도구"
    },
    {
     "repo": "punkpeye/awesome-remote-mcp-servers",
     "desc": "A collection of remote MCP servers.",
     "stars": 5236,
-    "created": "2026-09-08"
+    "created": "2026-09-08",
+    "ko": "인터넷으로 바로 연결해 쓰는 MCP 서버 모음"
    },
    {
     "repo": "XinaTian/MROffice",
     "desc": "MR Office is now part of MRNote → github.com/mrnote-ai/MRNote. The open-source editors closest to Microsoft Office (documents, spreadsheets, presentations, PDF, code) continue there with the MRNote AI",
     "stars": 5111,
-    "created": "2026-11-10"
+    "created": "2026-11-10",
+    "ko": "마이크로소프트 오피스와 비슷한 무료 문서·시트·발표 편집기 (지금은 MRNote로 옮겨 감)"
    }
   ]
  }

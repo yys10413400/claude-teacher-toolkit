@@ -45,6 +45,7 @@
   .card .title { font-weight: 700; font-size: 15.5px; padding-right: 26px; }
   .card .name { font-family: var(--mono); font-size: 13px; color: var(--accent); overflow-wrap: anywhere; padding-right: 26px; }
   .card .ko { font-size: 14.5px; color: var(--dim); }
+  .card .en { font-size: 12.5px; color: var(--faint); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .card .prompt { font-size: 13.5px; color: var(--dim); background: var(--bg); border-radius: 8px; padding: 8px 10px;
     white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   .card .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: auto; padding-top: 2px; }
@@ -301,7 +302,7 @@ async function loadTrend() {
     const r = await fetch(TREND_URL, { cache: "no-cache" }); if (!r.ok) return;
     const d = await r.json(); trendInfo = d;
     for (const [kind, list] of Object.entries(d.items || {})) list.forEach(t =>
-      items.push({ id: "t:" + t.repo, type: "trend", title: t.repo.split("/")[1], name: t.repo, ko: t.desc, src: kind,
+      items.push({ id: "t:" + t.repo, type: "trend", title: t.repo.split("/")[1], name: t.repo, ko: t.ko || t.desc, en: t.ko ? t.desc : "", src: kind,
         stars: t.stars, auto: true, url: "https://github.com/" + t.repo,
         copy: `이 저장소 스킬 설치해 줘: https://github.com/${t.repo}`, copyLabel: "설치 부탁 복사" }));
     if (tab === "gh" || q) render(); else loadStars();
@@ -333,6 +334,7 @@ function card(it) {
     ${it.title ? `<div class="title">${esc(it.title)}</div>` : ""}
     ${it.name ? `<div class="name">${esc(it.name)}</div>` : ""}
     ${it.ko ? `<div class="ko">${esc(it.ko)}</div>` : ""}
+    ${it.en ? `<div class="en" title="${esc(it.en)}">${esc(it.en)}</div>` : ""}
     ${it.prompt ? `<div class="prompt" title="${esc(it.prompt)}">${esc(it.prompt)}</div>` : ""}
     ${chips.length ? `<div class="meta">${chips.join("")}</div>` : ""}
     <div class="actions">${acts.join("")}</div></div>`;
@@ -340,7 +342,7 @@ function card(it) {
 const sec = (title, list, hint = "") => list.length
   ? `<section><h2>${esc(title)} <span class="n">${list.length}</span></h2>${hint ? `<p class="hint">${hint}</p>` : ""}<div class="grid">${list.map(card).join("")}</div></section>` : "";
 const matches = it => !q || q.toLowerCase().split(/\s+/).every(w =>
-  [it.title, it.name, it.ko, it.prompt, it.src].join(" ").toLowerCase().includes(w));
+  [it.title, it.name, it.ko, it.en, it.prompt, it.src].join(" ").toLowerCase().includes(w));
 
 function homeHtml() {
   const f = items.concat(mineItems()).filter(x => favs.has(x.id));
@@ -431,7 +433,7 @@ function render() {
     h += sec("인기 MCP", g.filter(x => x.src === "MCP"));
     const t = items.filter(x => x.type === "trend");
     const note = trendInfo ? `최근 ${Math.round(trendInfo.days / 30)}개월 안에 새로 나와 별을 많이 받은 저장소를 <b>매주 월요일 자동으로</b> 모아요 (마지막 갱신: ${esc(trendInfo.updated)}).
-      설명은 GitHub 원문이에요. 누구나 올릴 수 있는 곳이라, 설치하기 전에 믿을 만한지 꼭 확인하세요.` : "";
+      한국어 설명은 자동 번역이라 조금 어색할 수 있고, 아래 작은 글씨가 GitHub 원문이에요. 누구나 올릴 수 있는 곳이라, 설치하기 전에 믿을 만한지 꼭 확인하세요.` : "";
     h += sec("새로 뜨는 스킬", t.filter(x => x.src === "스킬"), note);
     h += sec("새로 뜨는 MCP", t.filter(x => x.src === "MCP"));
   } else if (tab === "mine") {
