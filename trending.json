@@ -5,7 +5,7 @@
   "anthropics/skills": 206002,
   "obra/superpowers": 335100,
   "affaan-m/ECC": 319650,
-  "multica-ai/andrej-karpathy-skills": 239516,
+  "multica-ai/andrej-karpathy-skills": 239517,
   "nextlevelbuilder/ui-ux-pro-max-skill": 161274,
   "vercel-labs/agent-skills": 35685,
   "zarazhangrui/frontend-slides": 34125,
@@ -40,7 +40,7 @@
    {
     "repo": "Vincentwei1021/video-shotcraft",
     "desc": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) ",
-    "stars": 25917,
+    "stars": 25918,
     "created": "2026-07-19",
     "ko": "영화 같은 제품 홍보 영상을 만드는 영상 스킬. 장면 레시피 124개, 움직임 미리보기, 음악 박자 맞추기, 효과음 기능"
    },
@@ -105,7 +105,7 @@
    {
     "repo": "xerj-org/xerj",
     "desc": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory a",
-    "stars": 26490,
+    "stars": 26493,
     "created": "2026-06-30",
     "ko": "코드·문서·PDF 등을 빠르게 찾아 주는 AI 검색 엔진이자 MCP 서버"
    },
@@ -119,7 +119,7 @@
    {
     "repo": "wrong-nebula/sculta",
     "desc": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
-    "stars": 14195,
+    "stars": 14196,
     "created": "2026-12-02",
     "ko": "AI가 쓰는 가벼운 3D 모델링 엔진 (MCP 서버 포함)"
    },
@@ -162,8 +162,7 @@
     "repo": "punkpeye/awesome-remote-mcp-servers",
     "desc": "A collection of remote MCP servers.",
     "stars": 5236,
-    "created": "2026-09-08",
-    "ko": "인터넷으로 바로 연결해 쓰는 MCP 서버 모음"
+    "created": "2026-09-08"
    },
    {
     "repo": "XinaTian/MROffice",
