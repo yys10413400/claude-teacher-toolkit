@@ -371,7 +371,26 @@ async function loadTrend() {
         stars: t.stars, auto: true, url: "https://github.com/" + t.repo,
         copy: `이 저장소 스킬 설치해 줘: https://github.com/${t.repo}`, copyLabel: "설치 부탁 복사" }));
     if (tab === "gh" || q) render(); else loadStars();
+    translateMissing();
   } catch { /* 인터넷이 안 되면 조용히 넘어가요 */ }
+}
+// 한국어 설명이 아직 없는 저장소는 보는 사람 브라우저에서 구글 번역으로 바꾸고, 이 브라우저에 저장해 둬요.
+async function translateMissing() {
+  const todo = items.filter(x => x.type === "trend" && !x.en && x.ko);
+  if (!todo.length) return;
+  const saved = store.get("ko", {});
+  for (const it of todo) {
+    let ko = saved[it.name];
+    if (!ko) {
+      try {
+        const r = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ko&dt=t&q=" + encodeURIComponent(it.ko));
+        ko = (await r.json())[0].map(seg => seg[0] || "").join("").trim();
+        if (ko) { saved[it.name] = ko; store.set("ko", saved); }
+      } catch { continue; }
+    }
+    if (ko) { it.en = it.ko; it.ko = ko; }
+  }
+  if (tab === "gh" || q) render();
 }
 const mineItems = () => mine.map((m, i) => ({ id: "m:" + m.t, type: "mine", title: m.t, ko: m.d, prompt: m.p, src: m.c, copy: m.p || m.t, idx: i, primary: true, copyLabel: "복사" }));
 
