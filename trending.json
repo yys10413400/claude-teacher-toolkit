@@ -33,7 +33,7 @@
    {
     "repo": "heydamir/unslop",
     "desc": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
-    "stars": 27857,
+    "stars": 27858,
     "created": "2026-10-29",
     "ko": "AI가 만든 티 나는 화면을 사람이 디자인한 것처럼 다듬어 주는 Claude 스킬"
    },
@@ -105,7 +105,7 @@
    {
     "repo": "xerj-org/xerj",
     "desc": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory a",
-    "stars": 26495,
+    "stars": 26496,
     "created": "2026-06-30",
     "ko": "코드·문서·PDF 등을 빠르게 찾아 주는 AI 검색 엔진이자 MCP 서버"
    },
