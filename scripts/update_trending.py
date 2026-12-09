@@ -48,6 +48,14 @@ def relevant(kind, it):
     return all(p.search(text) for p in MUST[kind]) and not BLOCK.search(text)
 
 
+def api(url):
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "claude-teacher-toolkit"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
+        return json.load(r)
+
+
 def search(q):
     url = "https://api.github.com/search/repositories?" + urllib.parse.urlencode(
         {"q": f"{q} stars:>={MIN_STARS} fork:false archived:false", "sort": "stars", "order": "desc", "per_page": 100})
@@ -90,7 +98,14 @@ def main():
 
     if not any(result.values()):
         raise SystemExit("하나도 찾지 못해서 trending.json 을 바꾸지 않았어요.")
-    data = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "days": DAYS, "items": result}
+    # 한국어 설명이 붙은 추천 저장소의 별 개수도 같이 저장해요. (페이지가 GitHub에 직접 묻지 않아도 되게)
+    stars = {}
+    for repo in re.findall(r'repo: "([^"]+)"', html):
+        try:
+            stars[repo] = api("https://api.github.com/repos/" + repo)["stargazers_count"]
+        except Exception as e:
+            print("별 개수 못 가져옴:", repo, e)
+    data = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "days": DAYS, "stars": stars, "items": result}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print({k: len(v) for k, v in result.items()})
 

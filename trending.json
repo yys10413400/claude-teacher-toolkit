@@ -1,6 +1,33 @@
 {
  "updated": "2026-12-09",
  "days": 180,
+ "stars": {
+  "anthropics/skills": 206001,
+  "obra/superpowers": 335099,
+  "affaan-m/ECC": 319649,
+  "multica-ai/andrej-karpathy-skills": 239516,
+  "nextlevelbuilder/ui-ux-pro-max-skill": 161273,
+  "vercel-labs/agent-skills": 35685,
+  "zarazhangrui/frontend-slides": 34125,
+  "K-Dense-AI/scientific-agent-skills": 60010,
+  "remotion-dev/skills": 9029,
+  "CloudAI-X/threejs-skills": 5012,
+  "trailofbits/skills": 8722,
+  "vercel-labs/skills": 42875,
+  "anthropics/claude-plugins-official": 49459,
+  "wshobson/agents": 43367,
+  "davila7/claude-code-templates": 34910,
+  "ComposioHQ/awesome-claude-skills": 81278,
+  "VoltAgent/awesome-agent-skills": 37933,
+  "hesreallyhim/awesome-claude-code": 59690,
+  "travisvn/awesome-claude-skills": 16041,
+  "punkpeye/awesome-mcp-servers": 98963,
+  "modelcontextprotocol/servers": 92666,
+  "upstash/context7": 66137,
+  "ChromeDevTools/chrome-devtools-mcp": 62338,
+  "microsoft/playwright-mcp": 40798,
+  "github/github-mcp-server": 35085
+ },
  "items": {
   "스킬": [
    {
@@ -42,7 +69,7 @@
    {
     "repo": "patch-gg/pixelfx",
     "desc": "244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own.",
-    "stars": 11943,
+    "stars": 11944,
     "created": "2026-10-30"
    },
    {
@@ -68,7 +95,7 @@
    {
     "repo": "xerj-org/xerj",
     "desc": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory a",
-    "stars": 26475,
+    "stars": 26476,
     "created": "2026-06-30"
    },
    {
@@ -80,7 +107,7 @@
    {
     "repo": "wrong-nebula/sculta",
     "desc": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
-    "stars": 14187,
+    "stars": 14188,
     "created": "2026-12-02"
    },
    {
