@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: write
-  models: read   # 새 저장소 설명을 한국어로 번역할 때 GitHub Models(무료)를 써요
 
 jobs:
   update:
@@ -22,6 +21,8 @@ jobs:
       - name: 인기 저장소 찾기
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 새 저장소 설명 번역용 (없으면 영어 그대로). 저장소 Settings > Secrets 에 넣어요.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/update_trending.py
       - name: 바뀐 게 있으면 저장
         run: |

@@ -4,7 +4,7 @@
  "stars": {
   "anthropics/skills": 206002,
   "obra/superpowers": 335100,
-  "affaan-m/ECC": 319650,
+  "affaan-m/ECC": 319651,
   "multica-ai/andrej-karpathy-skills": 239517,
   "nextlevelbuilder/ui-ux-pro-max-skill": 161274,
   "vercel-labs/agent-skills": 35685,
@@ -26,7 +26,7 @@
   "upstash/context7": 66138,
   "ChromeDevTools/chrome-devtools-mcp": 62341,
   "microsoft/playwright-mcp": 40798,
-  "github/github-mcp-server": 35085
+  "github/github-mcp-server": 35086
  },
  "items": {
   "스킬": [
@@ -40,7 +40,7 @@
    {
     "repo": "Vincentwei1021/video-shotcraft",
     "desc": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) ",
-    "stars": 25918,
+    "stars": 25919,
     "created": "2026-07-19",
     "ko": "영화 같은 제품 홍보 영상을 만드는 영상 스킬. 장면 레시피 124개, 움직임 미리보기, 음악 박자 맞추기, 효과음 기능"
    },
@@ -105,14 +105,14 @@
    {
     "repo": "xerj-org/xerj",
     "desc": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory a",
-    "stars": 26493,
+    "stars": 26495,
     "created": "2026-06-30",
     "ko": "코드·문서·PDF 등을 빠르게 찾아 주는 AI 검색 엔진이자 MCP 서버"
    },
    {
     "repo": "tangency-labs/solidcraft",
     "desc": "SolidCraft: an open-source parametric 3D CAD application built in pure Rust. Desktop, web, and automation through MCP.",
-    "stars": 20610,
+    "stars": 20611,
     "created": "2026-10-07",
     "ko": "무료 3D 설계(CAD) 프로그램. MCP로 AI가 직접 3D 모델을 만들 수 있어요"
    },
@@ -162,7 +162,8 @@
     "repo": "punkpeye/awesome-remote-mcp-servers",
     "desc": "A collection of remote MCP servers.",
     "stars": 5236,
-    "created": "2026-09-08"
+    "created": "2026-09-08",
+    "ko": "인터넷으로 바로 연결해 쓰는 MCP 서버 모음"
    },
    {
     "repo": "XinaTian/MROffice",

@@ -69,25 +69,28 @@ def search(q):
 
 
 def translate(todo):
-    """영어 설명을 한국어로 바꿔요. GitHub Actions 안에서는 GitHub Models(무료)를 써요.
-    실패하면 빈 결과를 돌려주고, 그 저장소는 영어 설명 그대로 보여요."""
-    if not todo or not os.environ.get("GITHUB_TOKEN"):
+    """영어 설명을 한국어로 바꿔요. 저장소 Secrets 에 ANTHROPIC_API_KEY 가 있으면 Claude API를 써요.
+    키가 없거나 실패하면 빈 결과를 돌려주고, 그 저장소는 영어 설명 그대로 보여요."""
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not todo:
+        return {}
+    if not key:
+        print("ANTHROPIC_API_KEY 가 없어서 새 저장소", len(todo), "개는 영어 설명 그대로 둘게요.")
         return {}
     prompt = (
         "다음은 GitHub 저장소 설명이에요. 한국 초·중·고 선생님이 읽기 쉽게, 각각 한국어 한 문장(60자 안팎)으로 "
         "쉽게 바꿔 줘. 전문 용어는 풀어서 쓰고, 저장소 이름은 빼고, 과장하지 마. "
         "저장소 이름을 키로, 한국어 설명을 값으로 하는 JSON 객체만 답해 줘.\n\n"
         + json.dumps(todo, ensure_ascii=False, indent=1))
-    body = json.dumps({"model": "openai/gpt-4.1-mini", "temperature": 0.2,
+    body = json.dumps({"model": "claude-haiku-5-5", "max_tokens": 4000,
                        "messages": [{"role": "user", "content": prompt}]}).encode()
-    req = urllib.request.Request("https://models.github.ai/inference/chat/completions", data=body, headers={
-        "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Content-Type": "application/json",
-        "Accept": "application/json"})
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     raw = ""
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             raw = r.read().decode("utf-8", "replace")
-        text = json.loads(raw)["choices"][0]["message"]["content"] or ""
+        text = "".join(b.get("text", "") for b in json.loads(raw).get("content", []))
         text = text[text.find("{"): text.rfind("}") + 1]   # ```json 같은 감싸는 글자는 떼어 내요
         out = json.loads(text)
         return {k: str(v).strip() for k, v in out.items() if k in todo and str(v).strip()}
