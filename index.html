@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선생님을 위한 Claude 도구함</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg: #f7f4ee; --panel: #fffdf9; --card: #ffffff; --line: #e6dfd3; --line2: #d6ccbb;
+    --text: #2a2620; --dim: #6b6255; --faint: #9a907f;
+    --accent: #c8643b; --accent-ink: #fff; --accent-soft: #c8643b14; --gold: #d29a1c; --ok: #3f8a4f;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15.5px/1.6 Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; word-break: keep-all; }
+  header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; align-items: center; gap: 16px; padding: 16px 0 12px; flex-wrap: wrap; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+  h1 .logo { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; color: #fff; font-size: 16px; }
+  .search { flex: 1; min-width: 220px; position: relative; }
+  .search input { width: 100%; padding: 10px 14px 10px 38px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--text); font: inherit; outline: none; }
+  .search input:focus { border-color: var(--accent); }
+  .search svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; color: var(--faint); }
+  nav { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+  nav button { border: 0; background: none; color: var(--dim); font: inherit; font-size: 14.5px; padding: 7px 13px;
+    border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  nav button:hover { color: var(--text); background: var(--panel); }
+  nav button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+  main { padding: 24px 0 80px; }
+  section { margin-bottom: 36px; }
+  section > h2 { font-size: 16px; font-weight: 700; margin: 0 0 4px; display: flex; gap: 8px; align-items: baseline; }
+  section > h2 .n { color: var(--faint); font-weight: 400; font-size: 13px; }
+  p.hint { color: var(--dim); font-size: 14px; margin: 0 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 15px 13px;
+    display: flex; flex-direction: column; gap: 7px; position: relative; box-shadow: 0 1px 2px #0000000a; }
+  .card:hover { border-color: var(--line2); }
+  .card .title { font-weight: 700; font-size: 15.5px; padding-right: 26px; }
+  .card .name { font-family: var(--mono); font-size: 13px; color: var(--accent); overflow-wrap: anywhere; padding-right: 26px; }
+  .card .ko { font-size: 14.5px; color: var(--dim); }
+  .card .prompt { font-size: 13.5px; color: var(--dim); background: var(--bg); border-radius: 8px; padding: 8px 10px;
+    white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: auto; padding-top: 2px; }
+  .chip { font-size: 12px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+  .chip.ok { color: var(--ok); border-color: #3f8a4f55; background: #3f8a4f0d; }
+  .chip.star { color: var(--gold); border-color: #d29a1c55; }
+  .chip.warn { color: var(--accent); border-color: #c8643b55; }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-size: 13px;
+    padding: 6px 11px; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.07); color: #fff; }
+  .fav { position: absolute; top: 10px; right: 10px; border: 0; background: none; cursor: pointer; color: var(--line2);
+    font-size: 19px; line-height: 1; padding: 3px; }
+  .fav.on, .fav:hover { color: var(--gold); }
+
+  .hero { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; margin-bottom: 26px; }
+  .hero h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+  .hero p { margin: 0; color: var(--dim); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+  .step { background: var(--bg); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+  .step b { display: block; color: var(--accent); margin-bottom: 2px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .box h3 { margin: 0 0 8px; font-size: 15.5px; }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box li { margin: 4px 0; font-size: 14.5px; }
+  .box li b { color: var(--accent); }
+  .box.safe { border-color: #c8643b55; background: #fffaf6; }
+
+  .builder { display: grid; grid-template-columns: minmax(280px, 1fr) 1.2fr; gap: 16px; }
+  @media (max-width: 800px) { .builder { grid-template-columns: 1fr; } }
+  .builder .box label.f { display: block; font-size: 13.5px; color: var(--dim); margin: 10px 0 4px; font-weight: 600; }
+  .builder select, .builder input[type=text], .builder textarea, form.add input, form.add select, form.add textarea {
+    width: 100%; background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 8px;
+    padding: 9px 10px; font: inherit; font-size: 14.5px; outline: none; }
+  .builder select:focus, .builder input:focus, .builder textarea:focus { border-color: var(--accent); }
+  .checks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .checks label { font-size: 13.5px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; user-select: none; }
+  .checks input { display: none; }
+  .checks label:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  #built { min-height: 230px; resize: vertical; line-height: 1.65; }
+
+  .empty { color: var(--faint); padding: 30px 0; text-align: center; }
+  .toast { position: fixed; left: 50%; bottom: 28px; translate: -50% 20px; opacity: 0; background: var(--text); color: var(--bg);
+    padding: 10px 18px; border-radius: 10px; font-weight: 600; transition: .2s; pointer-events: none; z-index: 20; max-width: 90vw; }
+  .toast.show { opacity: 1; translate: -50% 0; }
+  form.add { background: var(--panel); border: 1px dashed var(--line2); border-radius: 14px; padding: 14px; display: grid;
+    grid-template-columns: 140px 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  form.add textarea { grid-column: 1 / -1; min-height: 70px; resize: vertical; }
+  form.add .row { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  @media (max-width: 640px) { form.add { grid-template-columns: 1fr; } }
+  code { font-family: var(--mono); font-size: .9em; background: #0000000d; padding: 1px 5px; border-radius: 5px; }
+  footer { color: var(--faint); font-size: 12.5px; text-align: center; padding: 0 0 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1><span class="logo">✎</span>선생님을 위한 Claude 도구함</h1>
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="찾기 (예: 가정통신문, 엑셀, 퀴즈)" autocomplete="off">
+      </label>
+    </div>
+    <nav id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<footer>즐겨찾기와 내 메모는 이 브라우저에만 저장돼요.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+window.SLASH = [
+  ["/code-review", "지금 고친 코드를 검토해서 버그 찾기", "검토"],
+  ["/simplify", "고친 코드를 더 간단하고 깔끔하게 정리", "검토"],
+  ["/security-review", "코드의 보안 문제 점검", "검토"],
+  ["/init", "프로젝트 설명서(CLAUDE.md) 자동 작성", "프로젝트"],
+  ["/ship", "커밋·push·PR까지 한 번에 하고 지켜보기", "GitHub"],
+  ["/steward", "열려 있는 PR의 오류·리뷰를 계속 처리", "GitHub"],
+  ["/loop", "같은 작업을 일정 간격으로 반복 (예: /loop 5m 확인해 줘)", "자동화"],
+  ["/schedule", "정해진 시간에 클라우드에서 작업 실행 예약", "자동화"],
+  ["/fewer-permission-prompts", "자주 묻는 허락 창을 줄이도록 설정", "설정"],
+  ["/mcp", "MCP 연결 상태 보기·로그인하기", "설정"],
+  ["/fast", "빠른 모드 켜기/끄기", "설정"],
+  ["/clear", "대화 기록 비우고 새로 시작", "대화"],
+  ["/compact", "긴 대화를 요약해서 가볍게", "대화"],
+  ["/morning", "아침 브리핑 보기", "생활"]
+];
+window.GITHUB = [
+  // 스킬
+  { repo: "anthropics/skills", kind: "스킬", title: "Anthropic 공식 스킬 모음", ko: "PDF·워드·엑셀·PPT, 아트, MCP 만들기 등 공식 스킬 원본" },
+  { repo: "obra/superpowers", kind: "스킬", title: "Superpowers", ko: "계획 세우기 → 테스트 → 디버깅까지 개발 방법론 스킬 묶음 (가장 인기)" },
+  { repo: "affaan-m/ECC", kind: "스킬", title: "Everything Claude Code", ko: "스킬·기억·보안 등 Claude Code 성능을 끌어올리는 종합 세트 (browser-qa 출처)" },
+  { repo: "multica-ai/andrej-karpathy-skills", kind: "스킬", title: "Karpathy 가이드라인", ko: "코딩 실수를 줄이는 원칙 (이미 설치됨: karpathy-guidelines)", installed: true },
+  { repo: "nextlevelbuilder/ui-ux-pro-max-skill", kind: "스킬", title: "UI/UX Pro Max", ko: "화면 디자인 감각을 높여 주는 디자인 스킬" },
+  { repo: "vercel-labs/agent-skills", kind: "스킬", title: "Vercel 공식 스킬", ko: "React·웹 디자인 모범 사례 스킬" },
+  { repo: "zarazhangrui/frontend-slides", kind: "스킬", title: "Frontend Slides", ko: "웹 발표 슬라이드 만들기 (이미 설치됨)", installed: true },
+  { repo: "K-Dense-AI/scientific-agent-skills", kind: "스킬", title: "과학 연구 스킬", ko: "생물·화학·의학 연구용 스킬 170여 개" },
+  { repo: "remotion-dev/skills", kind: "스킬", title: "Remotion 공식 스킬", ko: "코드로 영상 만들기 (이미 설치됨)", installed: true },
+  { repo: "CloudAI-X/threejs-skills", kind: "스킬", title: "three.js 스킬", ko: "웹 3D 만들기 스킬 (비슷한 것 설치됨)", installed: true },
+  { repo: "trailofbits/skills", kind: "스킬", title: "Trail of Bits 보안 스킬", ko: "보안 점검·취약점 찾기" },
+  // 모음집·도구
+  { repo: "vercel-labs/skills", kind: "도구", title: "npx skills", ko: "스킬을 검색·설치하는 명령어 도구 (find-skills 가 이걸 씀)" },
+  { repo: "anthropics/claude-plugins-official", kind: "모음집", title: "공식 플러그인 디렉터리", ko: "Anthropic이 관리하는 검증된 플러그인 목록" },
+  { repo: "wshobson/agents", kind: "모음집", title: "에이전트·플러그인 모음", ko: "여러 AI 도구에서 쓰는 에이전트·스킬·명령어 묶음" },
+  { repo: "davila7/claude-code-templates", kind: "모음집", title: "Claude Code 템플릿", ko: "에이전트·명령어·훅·MCP 등을 골라 설치하는 도구" },
+  { repo: "ComposioHQ/awesome-claude-skills", kind: "모음집", title: "Awesome Claude Skills (Composio)", ko: "Claude 스킬 추천 목록" },
+  { repo: "VoltAgent/awesome-agent-skills", kind: "모음집", title: "Awesome Agent Skills", ko: "공식 팀·커뮤니티 스킬 1000개 이상 목록" },
+  { repo: "hesreallyhim/awesome-claude-code", kind: "모음집", title: "Awesome Claude Code", ko: "스킬·상태줄·플러그인 등 Claude Code 꿀팁 모음" },
+  { repo: "travisvn/awesome-claude-skills", kind: "모음집", title: "Awesome Claude Skills (travisvn)", ko: "Claude Code 중심 스킬 추천 목록" },
+  // MCP
+  { repo: "punkpeye/awesome-mcp-servers", kind: "MCP", title: "Awesome MCP Servers", ko: "MCP 서버 총정리 목록" },
+  { repo: "modelcontextprotocol/servers", kind: "MCP", title: "MCP 공식 예제 서버", ko: "파일·Git·메모리 등 기본 MCP 서버" },
+  { repo: "upstash/context7", kind: "MCP", title: "Context7", ko: "라이브러리 최신 사용법을 Claude에게 알려 주는 MCP" },
+  { repo: "ChromeDevTools/chrome-devtools-mcp", kind: "MCP", title: "Chrome DevTools MCP", ko: "크롬 개발자 도구로 웹페이지 점검" },
+  { repo: "microsoft/playwright-mcp", kind: "MCP", title: "Playwright MCP", ko: "브라우저 자동 조작 MCP" },
+  { repo: "github/github-mcp-server", kind: "MCP", title: "GitHub 공식 MCP", ko: "GitHub 저장소·이슈·PR 다루기" }
+];
+</script>
+<script>
+// 선생님용 도구함(teacher.html) 에만 쓰는 내용이에요. 자유롭게 고쳐도 돼요.
+// [대괄호] 부분은 복사한 뒤 내 상황에 맞게 바꿔 쓰는 빈칸이에요.
+
+// ① 업무별 부탁 문장 모음: [분류, 제목, 부탁 문장]
+window.T_PROMPTS = [
+  ["수업 준비", "수업 계획서", "[학년] [과목] '[단원/주제]' 수업을 [40]분 수업 [1]차시로 계획해 줘. 학습 목표, 도입-전개-정리 흐름, 시간 배분, 활동, 준비물, 평가 방법을 표로 정리해 줘."],
+  ["수업 준비", "도입 질문·동기 유발", "[학년] 학생들이 '[주제]'에 흥미를 갖도록 수업 시작 5분 동안 쓸 질문 5개와 짧은 활동 아이디어 3개를 줘. 생활 속 예시를 넣어 줘."],
+  ["수업 준비", "수준별 학습지", "[학년] [과목] '[주제]' 학습지를 기초·보통·심화 3단계로 만들어 줘. 단계마다 문제 5개, 맨 끝에 정답과 풀이를 붙이고 A4 한 장씩 인쇄할 수 있게 워드 파일로 줘."],
+  ["수업 준비", "발표 슬라이드", "'[주제]' 수업용 PPT를 [10]장으로 만들어 줘. [학년] 눈높이로 한 장에 글은 짧게, 그림 들어갈 자리와 발표자 메모를 넣어 줘."],
+  ["수업 준비", "쉬운 말로 바꾸기", "아래 글을 [학년] 학생이 이해할 수 있게 쉬운 말로 바꿔 줘. 어려운 낱말은 괄호로 뜻을 달아 줘.\n\n[글 붙여 넣기]"],
+  ["수업 준비", "수업용 웹 게임", "[학년] [과목] '[주제]' 복습용 퀴즈 게임을 웹페이지 한 장으로 만들어 줘. 문제 10개, 맞히면 점수와 효과음, 마지막에 결과 화면. 전자칠판에서 크게 보이게."],
+  ["평가", "평가 루브릭", "'[과제/수행평가 이름]' 수행평가 채점 기준표를 만들어 줘. 평가 요소 [3~4]개, 상·중·하 3단계, 단계별로 학생이 무엇을 할 수 있는지 구체적으로 적어 줘."],
+  ["평가", "형성평가 문제", "'[주제]' 형성평가 문제를 객관식 [5]개, 서술형 [2]개 만들어 줘. 학생들이 자주 하는 오개념을 오답 보기로 넣고, 정답과 해설도 줘."],
+  ["평가", "서술형 채점 도우미", "아래 채점 기준으로 학생 답안을 채점하고, 근거와 한 줄 피드백을 표로 정리해 줘. 이름 대신 번호만 쓸게.\n\n채점 기준: [붙여 넣기]\n답안: [1번: ...]"],
+  ["평가", "성적 분석 (엑셀)", "첨부한 성적 엑셀 파일을 분석해서 문항별 정답률, 평균, 어려웠던 문항 TOP 3를 정리하고 그래프가 있는 엑셀로 다시 만들어 줘. (학생 이름은 지우고 번호만 남긴 파일이에요)"],
+  ["학급·생활", "가정통신문", "[행사/안내 내용] 가정통신문을 써 줘. 날짜·장소·준비물·문의처를 빠짐없이, 학부모님께 정중하고 따뜻한 말투로 A4 한 장 분량 워드 파일로."],
+  ["학급·생활", "학부모 문자·알림장", "아래 내용을 학부모님께 보낼 알림 문자로 3줄 이내로 정리해 줘. 정중하고 간결하게.\n\n[내용]"],
+  ["학급·생활", "학급 규칙·역할", "[학년] 학급 규칙을 학생들과 함께 정할 수 있게 토의 질문 5개와 규칙 예시 10개, 1인 1역 역할 목록을 만들어 줘."],
+  ["학급·생활", "상담 준비", "[학년] 학생과 [고민 상황]에 대해 상담하려고 해. 대화를 여는 말, 열린 질문 5개, 피해야 할 말, 마무리 방법을 알려 줘. (학생 개인정보는 넣지 않았어요)"],
+  ["학급·생활", "칭찬·격려 문구", "[학년] 학생들에게 줄 칭찬 카드 문구를 [노력/배려/성장/도전] 주제별로 5개씩 만들어 줘. 구체적인 행동을 칭찬하는 말투로."],
+  ["행정·업무", "공문·계획서 초안", "'[행사/사업 이름]' 운영 계획서 초안을 써 줘. 목적, 기간, 대상, 세부 계획, 예산(항목만), 기대 효과 순서로 개조식으로."],
+  ["행정·업무", "회의록 정리", "아래 회의 메모를 회의록 양식(일시, 참석자, 안건, 논의 내용, 결정 사항, 할 일과 담당)으로 정리해 줘.\n\n[메모 붙여 넣기]"],
+  ["행정·업무", "PDF 요약", "첨부한 PDF(연수 자료/지침)를 한 장으로 요약해 줘. 꼭 해야 하는 것, 날짜, 바뀐 점을 맨 위에 따로 정리해 줘."],
+  ["행정·업무", "엑셀 정리", "첨부한 엑셀에서 [원하는 작업: 중복 지우기/반별로 나누기/합계 내기]를 해서 새 엑셀 파일로 줘. 어떻게 바꿨는지도 짧게 알려 줘."],
+  ["행정·업무", "구글 시트 만들기", "구글 시트로 [출석부/과제 제출 현황/준비물 체크표]를 만들어 줘. 번호 1~[25]번, 날짜는 [기간], 체크박스와 합계 칸을 넣어 줘."],
+  ["연구·연수", "깊은 조사", "'[주제, 예: 초등 AI 교육 해외 사례]'를 깊게 조사해서 출처가 달린 보고서로 정리해 줘. 우리 학교에 적용할 점도 3가지 제안해 줘."],
+  ["연구·연수", "연수 자료 만들기", "동료 선생님 대상 '[주제]' 연수를 [30]분 하려고 해. 진행 순서, 실습 활동, 슬라이드 [8]장 분량 PPT를 만들어 줘."],
+  ["Claude 활용", "나만의 스킬 만들기", "내가 [수업 자료/가정통신문]을 만들 때 늘 쓰는 형식이 있어. 아래 예시를 보고 다음부터 똑같은 형식으로 만들어 주는 스킬을 만들어 줘.\n\n[예시 붙여 넣기]"],
+  ["Claude 활용", "되묻기 요청", "[하고 싶은 일]을 하려고 해. 바로 만들지 말고, 더 좋은 결과를 위해 나한테 필요한 질문을 먼저 3개 해 줘."]
+];
+
+// ② 프롬프트 조립기 선택지
+window.T_BUILDER = {
+  grades: ["초등 1학년", "초등 2학년", "초등 3학년", "초등 4학년", "초등 5학년", "초등 6학년", "중학교 1학년", "중학교 2학년", "중학교 3학년", "고등학교 1학년", "고등학교 2학년", "고등학교 3학년"],
+  outputs: [
+    ["수업 계획서", "수업 계획서를 학습 목표, 도입-전개-정리, 시간 배분, 준비물, 평가 방법이 들어간 표로 만들어 줘."],
+    ["학습지 (워드)", "학습지를 워드 파일로 만들어 줘. A4 한 장에 인쇄할 수 있게."],
+    ["PPT", "수업용 PPT를 만들어 줘. 한 장에 글은 짧게, 발표자 메모를 넣어 줘."],
+    ["퀴즈·형성평가", "형성평가 문제를 객관식과 서술형으로 만들어 줘."],
+    ["수업용 웹 게임", "복습용 퀴즈 게임을 웹페이지 한 장으로 만들어 줘. 점수와 결과 화면이 있고 전자칠판에서 크게 보이게."],
+    ["평가 루브릭", "수행평가 채점 기준표를 상·중·하 3단계로 만들어 줘."],
+    ["활동 아이디어", "학생 참여형 활동 아이디어를 5개 제안해 줘. 활동마다 준비물과 걸리는 시간을 적어 줘."]
+  ],
+  options: [
+    ["쉬운 말로", "학생 눈높이에 맞는 쉬운 말로 써 줘."],
+    ["정답·해설 포함", "정답과 해설을 맨 끝에 붙여 줘."],
+    ["수준별 3단계", "기초·보통·심화 3단계로 나눠 줘."],
+    ["생활 속 예시", "학생들 생활 속 예시를 넣어 줘."],
+    ["모둠 활동", "모둠 활동을 넣어 줘."],
+    ["먼저 질문하기", "바로 만들지 말고 더 좋은 결과를 위해 필요한 질문을 먼저 해 줘."]
+  ]
+};
+
+// ③ 선생님께 추천하는 스킬·기능 [이름, 설명, 상태, 부탁 문장, 링크]
+//   상태: "기본" = Claude에 이미 들어 있음, "설치" = 설치 부탁 필요
+window.T_SKILLS = [
+  ["워드 문서 (docx)", "가정통신문·학습지·계획서를 워드 파일로", "기본", "이 내용을 워드 파일로 만들어 줘"],
+  ["파워포인트 (pptx)", "수업·연수용 PPT 만들기", "기본", "이 내용으로 PPT 만들어 줘"],
+  ["엑셀 (xlsx)", "성적 분석, 명단 정리, 표 만들기", "기본", "이 표를 엑셀 파일로 만들어 줘"],
+  ["PDF", "PDF 요약, 합치기, 나누기, 만들기", "기본", "이 PDF 요약해 줘"],
+  ["웹페이지·게임 (아티팩트)", "수업용 퀴즈 게임, 타이머, 뽑기 같은 웹페이지", "기본", "수업 시간에 쓸 모둠 뽑기 웹페이지 만들어 줘"],
+  ["깊은 조사 (Research)", "여러 자료를 찾아 출처 달린 보고서로", "기본", "이 주제 깊게 조사해서 보고서로 정리해 줘"],
+  ["스킬 만들기 (skill-creator)", "내가 자주 하는 일을 나만의 스킬로 저장", "기본", "내 가정통신문 형식을 스킬로 만들어 줘"],
+  ["포스터·그림 (canvas-design)", "행사 포스터, 교실 게시물을 그림 파일로", "설치", "이 저장소 스킬 설치해 줘: https://github.com/anthropics/skills (canvas-design)", "https://github.com/anthropics/skills"],
+  ["웹 슬라이드 (frontend-slides)", "애니메이션이 있는 멋진 웹 발표 자료", "설치", "이 저장소 스킬 설치해 줘: https://github.com/zarazhangrui/frontend-slides", "https://github.com/zarazhangrui/frontend-slides"]
+];
+
+// ④ 선생님께 쓸모 있는 연결 앱 [이름, 설명, 예시]
+window.T_CONNECTORS = [
+  ["Google Drive", "드라이브 파일 찾기·읽기", "드라이브에서 지난 학기 수업 계획서 찾아서 요약해 줘"],
+  ["Google Sheets", "구글 시트 만들고 고치기", "구글 시트로 과제 제출 현황표 만들어 줘"],
+  ["Google Calendar", "일정 확인·등록", "이번 주 내 일정 정리해 줘"],
+  ["Gmail", "메일 찾기·요약·초안", "오늘 온 메일 중 답장 필요한 것만 알려 줘"],
+  ["Canva", "캔바 디자인 만들기", "캔바로 학급 행사 포스터 만들어 줘"],
+  ["Notion", "노션 페이지 정리", "노션 수업 기록 페이지 정리해 줘"]
+];
+
+// ⑤ 개인정보·안전 체크리스트
+window.T_SAFETY = [
+  "학생 이름, 주민번호, 연락처, 주소, 사진은 넣지 않아요. 이름 대신 번호(1번, 2번)를 써요.",
+  "성적·상담·건강 정보는 꼭 필요할 때만, 누구인지 알 수 없게 바꿔서 넣어요.",
+  "학교·교육청의 생성형 AI 활용 지침을 먼저 확인해요.",
+  "Claude도 틀릴 수 있어요. 사실, 날짜, 숫자, 법·규정은 꼭 직접 확인해요.",
+  "생활기록부 문구는 참고용으로만 쓰고, 학생을 직접 관찰한 내용으로 고쳐 써요.",
+  "학생이 직접 쓸 때는 연령 기준과 학교 방침을 확인해요."
+];
+
+// ⑥ 잘 부탁하는 요령
+window.T_TIPS = [
+  ["누구에게", "학년, 반 분위기, 수준을 알려 주면 딱 맞게 만들어 줘요."],
+  ["무엇을", "결과물 모양(표, 워드, PPT, 웹페이지)과 분량을 정해 줘요."],
+  ["예시 보여 주기", "내가 쓰던 양식을 붙여 넣으면 그 형식 그대로 만들어 줘요."],
+  ["고쳐 달라고 하기", "한 번에 완벽하지 않아도 돼요. \"더 짧게\", \"2번만 바꿔 줘\"처럼 이어서 말해요."],
+  ["먼저 질문 받기", "\"필요한 걸 먼저 물어봐 줘\"라고 하면 더 정확해져요."]
+];
+
+</script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = {
+  get: (k, d) => { try { return JSON.parse(localStorage.getItem("tdash:" + k)) ?? d; } catch { return d; } },
+  set: (k, v) => localStorage.setItem("tdash:" + k, JSON.stringify(v)),
+};
+let favs = new Set(store.get("favs", []));
+let mine = store.get("mine", []);
+let tab = store.get("tab", "home");
+let q = "";
+
+// ── 카드 데이터 ────────────────────────────────────────────
+const items = [];
+T_PROMPTS.forEach(([cat, title, text]) =>
+  items.push({ id: "p:" + title, type: "prompt", title, prompt: text, src: cat, copy: text }));
+T_SKILLS.forEach(([title, ko, st, ask, url]) =>
+  items.push({ id: "s:" + title, type: "skill", title, ko, src: st === "기본" ? "" : "설치 필요", ok: st === "기본",
+    copy: ask, url, copyLabel: st === "기본" ? "예시 문장 복사" : "설치 부탁 복사" }));
+T_CONNECTORS.forEach(([title, ko, ex]) =>
+  items.push({ id: "c:" + title, type: "conn", title, ko, prompt: ex, copy: ex, copyLabel: "예시 문장 복사" }));
+const EVERYONE = ["대화", "생활", "자동화", "설정"];
+SLASH.forEach(([cmd, ko, cat]) =>
+  items.push({ id: "cmd:" + cmd, type: "cmd", name: cmd, ko, src: cat, dev: !EVERYONE.includes(cat), copy: cmd, copyLabel: "복사", primary: true }));
+GITHUB.forEach(g =>
+  items.push({ id: "gh:" + g.repo, type: "gh", title: g.title, name: g.repo, ko: g.ko.replace(/\s*\([^)]*(설치|출처)[^)]*\)/g, ""),
+    src: g.kind, url: "https://github.com/" + g.repo, copy: `이 저장소 스킬 설치해 줘: https://github.com/${g.repo}`, copyLabel: "설치 부탁 복사" }));
+const mineItems = () => mine.map((m, i) => ({ id: "m:" + m.t, type: "mine", title: m.t, ko: m.d, prompt: m.p, src: m.c, copy: m.p || m.t, idx: i, primary: true, copyLabel: "복사" }));
+
+const TABS = [
+  ["home", "시작하기"], ["prompt", "업무별 부탁 문장"], ["build", "부탁 문장 만들기"], ["skill", "추천 기능"],
+  ["conn", "연결 앱"], ["cmd", "슬래시 명령어"], ["gh", "GitHub 인기"], ["mine", "내 메모"],
+];
+
+// ── 그리기 ────────────────────────────────────────────────
+function card(it) {
+  const fav = favs.has(it.id);
+  const acts = [];
+  if (it.type === "prompt") acts.push(`<button class="btn primary" data-copy="${esc(it.copy)}">복사</button>`);
+  else acts.push(`<button class="btn ${it.primary ? "primary" : ""}" data-copy="${esc(it.copy)}">${esc(it.copyLabel || "복사")}</button>`);
+  if (it.url) acts.push(`<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">GitHub 열기 ↗</a>`);
+  if (it.type === "mine") acts.push(`<button class="btn" data-del="${it.idx}">삭제</button>`);
+  const chips = [];
+  if (it.type === "gh") chips.push(`<span class="chip star" data-stars="${esc(it.name)}">★ …</span>`);
+  if (it.ok) chips.push(`<span class="chip ok">기본으로 들어 있음</span>`);
+  if (it.src) chips.push(`<span class="chip ${it.src === "설치 필요" ? "warn" : ""}">${esc(it.src)}</span>`);
+  return `<div class="card">
+    <button class="fav ${fav ? "on" : ""}" data-fav="${esc(it.id)}" title="즐겨찾기">${fav ? "★" : "☆"}</button>
+    ${it.title ? `<div class="title">${esc(it.title)}</div>` : ""}
+    ${it.name ? `<div class="name">${esc(it.name)}</div>` : ""}
+    ${it.ko ? `<div class="ko">${esc(it.ko)}</div>` : ""}
+    ${it.prompt ? `<div class="prompt" title="${esc(it.prompt)}">${esc(it.prompt)}</div>` : ""}
+    ${chips.length ? `<div class="meta">${chips.join("")}</div>` : ""}
+    <div class="actions">${acts.join("")}</div></div>`;
+}
+const sec = (title, list, hint = "") => list.length
+  ? `<section><h2>${esc(title)} <span class="n">${list.length}</span></h2>${hint ? `<p class="hint">${hint}</p>` : ""}<div class="grid">${list.map(card).join("")}</div></section>` : "";
+const matches = it => !q || q.toLowerCase().split(/\s+/).every(w =>
+  [it.title, it.name, it.ko, it.prompt, it.src].join(" ").toLowerCase().includes(w));
+
+function homeHtml() {
+  const f = items.concat(mineItems()).filter(x => favs.has(x.id));
+  return `<div class="hero">
+      <h2>Claude에게 일을 잘 부탁하는 방법을 모았어요</h2>
+      <p>카드의 <b>복사</b>를 누르고 Claude 입력창에 붙여 넣으세요. <b>[대괄호]</b>는 내 상황에 맞게 바꿔 쓰는 빈칸이에요.</p>
+      <div class="steps">
+        <div class="step"><b>1. 고르기</b>업무별 부탁 문장이나 추천 기능에서 필요한 걸 찾아요.</div>
+        <div class="step"><b>2. 복사·붙여 넣기</b>Claude 입력창에 붙여 넣고 [빈칸]을 채워요.</div>
+        <div class="step"><b>3. 이어서 다듬기</b>"더 짧게", "3번만 바꿔 줘"처럼 계속 말해요.</div>
+        <div class="step"><b>4. ☆ 모아 두기</b>자주 쓰는 건 별을 눌러 이 화면에 모아요.</div>
+      </div></div>
+    ${f.length ? sec("즐겨찾기", f) : ""}
+    <div class="two" style="margin-bottom:30px">
+      <div class="box"><h3>잘 부탁하는 요령</h3><ul>${T_TIPS.map(([a, b]) => `<li><b>${esc(a)}</b> · ${esc(b)}</li>`).join("")}</ul></div>
+      <div class="box safe"><h3>꼭 지켜요: 개인정보와 안전</h3><ul>${T_SAFETY.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
+    </div>
+    ${sec("처음이라면 이것부터", items.filter(x => ["p:수업 계획서", "p:가정통신문", "p:수준별 학습지", "p:평가 루브릭", "p:수업용 웹 게임", "p:되묻기 요청"].includes(x.id)))}`;
+}
+
+function builderHtml() {
+  const B = T_BUILDER, s = store.get("build", {});
+  return `<section><h2>부탁 문장 만들기</h2><p class="hint">칸을 채우면 Claude에게 보낼 부탁 문장이 오른쪽에 만들어져요. 직접 고친 뒤 복사해도 돼요.</p>
+    <div class="builder">
+      <div class="box" id="bform">
+        <label class="f">학년</label><select name="grade">${B.grades.map(g => `<option ${s.grade === g ? "selected" : ""}>${g}</option>`).join("")}</select>
+        <label class="f">과목</label><input type="text" name="subject" placeholder="예: 과학" value="${esc(s.subject || "")}">
+        <label class="f">주제·단원</label><input type="text" name="topic" placeholder="예: 물의 순환" value="${esc(s.topic || "")}">
+        <label class="f">만들 것</label><select name="out">${B.outputs.map(([n], i) => `<option value="${i}" ${+s.out === i ? "selected" : ""}>${n}</option>`).join("")}</select>
+        <label class="f">분량·시간 (선택)</label><input type="text" name="size" placeholder="예: 40분, 10문제, 8장" value="${esc(s.size || "")}">
+        <label class="f">더하고 싶은 조건</label>
+        <div class="checks">${B.options.map(([n], i) => `<label><input type="checkbox" name="opt" value="${i}" ${(s.opt || []).includes(String(i)) ? "checked" : ""}>${n}</label>`).join("")}</div>
+        <label class="f">그 밖에 바라는 점 (선택)</label><input type="text" name="extra" placeholder="예: 우리 반은 활동적인 편이야" value="${esc(s.extra || "")}">
+      </div>
+      <div class="box">
+        <label class="f" style="margin-top:0">만들어진 부탁 문장</label>
+        <textarea id="built"></textarea>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn primary" id="copyBuilt">복사</button>
+          <button class="btn" id="saveBuilt">내 메모에 저장</button>
+        </div>
+      </div>
+    </div></section>`;
+}
+function buildPrompt() {
+  const f = $("#bform"); if (!f) return;
+  const v = n => f.querySelector(`[name=${n}]`).value.trim();
+  const opt = [...f.querySelectorAll("[name=opt]:checked")].map(x => x.value);
+  store.set("build", { grade: v("grade"), subject: v("subject"), topic: v("topic"), out: v("out"), size: v("size"), extra: v("extra"), opt });
+  const [, outText] = T_BUILDER.outputs[+v("out")];
+  const who = [v("grade"), v("subject")].filter(Boolean).join(" ");
+  const lines = [`${who} 수업에서 '${v("topic") || "[주제]"}'를 다루려고 해.`, outText];
+  if (v("size")) lines.push(`분량·시간: ${v("size")}.`);
+  opt.forEach(i => lines.push(T_BUILDER.options[+i][1]));
+  if (v("extra")) lines.push(v("extra"));
+  $("#built").value = lines.join("\n");
+}
+
+function render() {
+  $("#tabs").innerHTML = TABS.map(([k, l]) => `<button class="${tab === k && !q ? "on" : ""}" data-tab="${k}">${l}</button>`).join("");
+  let h = "";
+  if (q) {
+    const all = items.concat(mineItems()).filter(matches);
+    const names = { prompt: "업무별 부탁 문장", skill: "추천 기능", conn: "연결 앱", cmd: "슬래시 명령어", gh: "GitHub 인기", mine: "내 메모" };
+    for (const [t, n] of Object.entries(names)) h += sec(n, all.filter(x => x.type === t));
+    if (!all.length) h = `<div class="empty">"${esc(q)}"에 맞는 게 없어요. 다른 말로 찾아보세요.</div>`;
+  } else if (tab === "home") h = homeHtml();
+  else if (tab === "prompt") {
+    const cats = [...new Set(T_PROMPTS.map(p => p[0]))];
+    cats.forEach((c, i) => h += sec(c, items.filter(x => x.type === "prompt" && x.src === c),
+      i === 0 ? "<b>[대괄호]</b> 부분을 내 상황에 맞게 바꿔서 보내세요. 학생 이름 같은 개인정보는 넣지 마세요." : ""));
+  } else if (tab === "build") h = builderHtml();
+  else if (tab === "skill") {
+    const s = items.filter(x => x.type === "skill");
+    h += sec("Claude에 기본으로 들어 있는 기능", s.filter(x => x.ok), "따로 설치할 필요 없이 말로 부탁하면 돼요. 파일 만들기가 안 되면 Claude 설정에서 '코드 실행 및 파일 생성'을 켜 주세요.");
+    h += sec("설치하면 좋은 스킬", s.filter(x => !x.ok), "<b>설치 부탁 복사</b>를 눌러 Claude 앱의 Code 탭에 붙여 넣으면 설치해 줘요.");
+  } else if (tab === "conn") {
+    h += sec("연결 앱", items.filter(x => x.type === "conn"),
+      "Claude 설정의 <b>커넥터(연결)</b>에서 한 번 연결해 두면, 말로 부탁할 때 Claude가 알아서 꺼내 써요.");
+  } else if (tab === "cmd") {
+    const c = items.filter(x => x.type === "cmd");
+    h += sec("누구나 쓰기 좋은 명령어", c.filter(x => !x.dev), "입력창에 <code>/</code>를 치면 나오는 명령어예요. <b>Claude 앱의 Code 탭</b>에서 쓸 수 있어요.");
+    h += sec("코딩할 때 쓰는 명령어", c.filter(x => x.dev));
+  } else if (tab === "gh") {
+    const g = items.filter(x => x.type === "gh");
+    h += sec("인기 스킬", g.filter(x => x.src === "스킬"), "GitHub에서 별(★)을 많이 받은 저장소예요. 별 개수는 실시간으로 불러와요. 대부분 코딩·디자인용이고, 설치는 Claude 앱의 Code 탭에서 해요.");
+    h += sec("모음집·도구 (여기서 더 찾기)", g.filter(x => x.src !== "스킬" && x.src !== "MCP"));
+    h += sec("인기 MCP", g.filter(x => x.src === "MCP"));
+  } else if (tab === "mine") {
+    h += `<form class="add" id="addForm">
+      <select name="c"><option>부탁 문장</option><option>팁</option><option>수업</option><option>업무</option><option>기타</option></select>
+      <input name="t" placeholder="이름 (예: 우리 학교 가정통신문 양식)" required>
+      <input name="d" placeholder="설명 (언제 쓰는지)">
+      <textarea name="p" placeholder="복사할 내용 (Claude에게 붙여 넣을 문장)"></textarea>
+      <div class="row">
+        <button type="button" class="btn" id="exportBtn">백업 내려받기</button>
+        <label class="btn">백업 불러오기<input type="file" id="importFile" accept=".json" hidden></label>
+        <button class="btn primary">추가</button>
+      </div></form>
+      <p class="hint">내 메모는 이 브라우저에만 저장돼요. 다른 컴퓨터로 옮길 때는 백업 파일을 쓰세요. 학생 개인정보는 적지 마세요.</p>`;
+    h += sec("내 메모", mineItems());
+  }
+  $("#main").innerHTML = h;
+  if (tab === "build" && !q) buildPrompt();
+  loadStars();
+}
+
+// ── GitHub 별 개수 (하루 동안 저장) ──────────────────────────
+const starCache = store.get("stars", {});
+const fmt = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + "k" : String(n);
+async function loadStars() {
+  for (const el of document.querySelectorAll("[data-stars]")) {
+    const repo = el.dataset.stars, c = starCache[repo];
+    if (c && Date.now() - c.at < 864e5) { el.textContent = "★ " + fmt(c.n); continue; }
+    try {
+      const r = await fetch("https://api.github.com/repos/" + repo); if (!r.ok) throw 0;
+      const n = (await r.json()).stargazers_count;
+      starCache[repo] = { n, at: Date.now() }; store.set("stars", starCache);
+      document.querySelectorAll(`[data-stars="${repo}"]`).forEach(e => e.textContent = "★ " + fmt(n));
+    } catch { el.textContent = c ? "★ " + fmt(c.n) : "★"; }
+  }
+}
+
+// ── 동작 ──────────────────────────────────────────────────
+let toastT;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1600); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const a = document.createElement("textarea"); a.value = text; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); }
+  toast("복사했어요. Claude 입력창에 붙여 넣으세요");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tab) { tab = b.dataset.tab; store.set("tab", tab); q = ""; $("#q").value = ""; render(); scrollTo(0, 0); }
+  else if (b.dataset.copy != null) copy(b.dataset.copy);
+  else if (b.dataset.fav) { const id = b.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); store.set("favs", [...favs]); render(); }
+  else if (b.dataset.del != null) { if (confirm("이 메모를 지울까요?")) { const it = mine.splice(+b.dataset.del, 1)[0]; favs.delete("m:" + it.t); store.set("mine", mine); store.set("favs", [...favs]); render(); } }
+  else if (b.id === "copyBuilt") copy($("#built").value);
+  else if (b.id === "saveBuilt") {
+    const t = prompt("메모 이름을 정해 주세요", ($("#bform [name=topic]").value || "새 부탁 문장"));
+    if (t) { mine.push({ c: "부탁 문장", t, d: "", p: $("#built").value }); store.set("mine", mine); toast("내 메모에 저장했어요"); }
+  }
+  else if (b.id === "exportBtn") {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ mine, favs: [...favs] }, null, 1)], { type: "application/json" }));
+    a.download = "claude-teacher-backup.json"; a.click();
+  }
+});
+document.addEventListener("input", e => { if (e.target.closest("#bform")) buildPrompt(); });
+document.addEventListener("change", async e => {
+  if (e.target.closest("#bform")) return buildPrompt();
+  if (e.target.id !== "importFile") return;
+  try { const d = JSON.parse(await e.target.files[0].text()); mine = d.mine || []; favs = new Set(d.favs || []);
+    store.set("mine", mine); store.set("favs", [...favs]); toast("불러왔어요"); render(); }
+  catch { toast("백업 파일을 읽지 못했어요"); }
+});
+document.addEventListener("submit", e => {
+  e.preventDefault(); const f = new FormData(e.target);
+  mine.push({ c: f.get("c"), t: f.get("t").trim(), d: f.get("d").trim(), p: f.get("p").trim() });
+  store.set("mine", mine); toast("추가했어요"); render();
+});
+$("#q").addEventListener("input", e => { q = e.target.value.trim(); render(); });
+render();
+</script>
+</body>
+</html>
