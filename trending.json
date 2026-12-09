@@ -24,7 +24,7 @@
    {
     "repo": "gamedev-skills/awesome-gamedev-agent-skills",
     "desc": "Make games with your AI coding agent: 79 game-dev skills and a router for Godot, Unity, Unreal, Roblox, three.js, Phaser and 6 more engines. Checked on the real engines.",
-    "stars": 14002,
+    "stars": 14004,
     "created": "2026-06-24"
    },
    {
@@ -68,7 +68,7 @@
    {
     "repo": "xerj-org/xerj",
     "desc": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory a",
-    "stars": 26473,
+    "stars": 26475,
     "created": "2026-06-30"
    },
    {
