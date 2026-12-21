@@ -1,172 +1,176 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "days": 180,
  "stars": {
-  "anthropics/skills": 207917,
-  "obra/superpowers": 337589,
-  "affaan-m/ECC": 322664,
-  "multica-ai/andrej-karpathy-skills": 241071,
-  "nextlevelbuilder/ui-ux-pro-max-skill": 163565,
-  "vercel-labs/agent-skills": 35918,
-  "zarazhangrui/frontend-slides": 34469,
-  "K-Dense-AI/scientific-agent-skills": 60521,
-  "remotion-dev/skills": 9327,
-  "CloudAI-X/threejs-skills": 5230,
-  "trailofbits/skills": 8815,
-  "vercel-labs/skills": 43629,
-  "anthropics/claude-plugins-official": 49846,
-  "wshobson/agents": 43574,
-  "davila7/claude-code-templates": 35003,
-  "ComposioHQ/awesome-claude-skills": 81616,
-  "VoltAgent/awesome-agent-skills": 38081,
-  "hesreallyhim/awesome-claude-code": 60007,
-  "travisvn/awesome-claude-skills": 16099,
-  "punkpeye/awesome-mcp-servers": 99168,
-  "modelcontextprotocol/servers": 92857,
-  "upstash/context7": 66385,
-  "ChromeDevTools/chrome-devtools-mcp": 63608,
-  "microsoft/playwright-mcp": 41010,
-  "github/github-mcp-server": 35268
+  "anthropics/skills": 210290,
+  "obra/superpowers": 341384,
+  "affaan-m/ECC": 325820,
+  "multica-ai/andrej-karpathy-skills": 242248,
+  "nextlevelbuilder/ui-ux-pro-max-skill": 166110,
+  "vercel-labs/agent-skills": 36176,
+  "zarazhangrui/frontend-slides": 34832,
+  "K-Dense-AI/scientific-agent-skills": 61128,
+  "remotion-dev/skills": 9883,
+  "CloudAI-X/threejs-skills": 5468,
+  "trailofbits/skills": 9065,
+  "vercel-labs/skills": 44464,
+  "anthropics/claude-plugins-official": 50319,
+  "wshobson/agents": 43992,
+  "davila7/claude-code-templates": 35145,
+  "ComposioHQ/awesome-claude-skills": 81983,
+  "VoltAgent/awesome-agent-skills": 38364,
+  "hesreallyhim/awesome-claude-code": 60444,
+  "travisvn/awesome-claude-skills": 16150,
+  "punkpeye/awesome-mcp-servers": 99417,
+  "modelcontextprotocol/servers": 93046,
+  "upstash/context7": 66751,
+  "ChromeDevTools/chrome-devtools-mcp": 64015,
+  "microsoft/playwright-mcp": 41279,
+  "github/github-mcp-server": 35436
  },
  "items": {
   "스킬": [
    {
     "repo": "heydamir/unslop",
     "desc": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
-    "stars": 30023,
+    "stars": 32321,
     "created": "2026-10-29",
     "ko": "AI가 만든 티 나는 화면을 사람이 디자인한 것처럼 다듬어 주는 Claude 스킬"
    },
    {
     "repo": "Vincentwei1021/video-shotcraft",
     "desc": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) ",
-    "stars": 27004,
+    "stars": 28123,
     "created": "2026-07-19",
     "ko": "영화 같은 제품 홍보 영상을 만드는 영상 스킬. 장면 레시피 124개, 움직임 미리보기, 음악 박자 맞추기, 효과음 기능"
    },
    {
     "repo": "kajisho5/ffmpeg-skill",
     "desc": "Local video editor for coding agents: 41 FFmpeg tools with a machine-readable contract and an MCP server, for Claude Code, Cursor and Codex. Cut, captions, reframe, loudness, platform exports. No clou",
-    "stars": 16606,
+    "stars": 18169,
     "created": "2026-09-03",
     "ko": "AI가 쓰는 내 컴퓨터용 영상 편집 도구 41가지. 자르기, 자막, 화면 비율 바꾸기, 소리 크기 맞추기, 플랫폼별 내보내기"
    },
    {
-    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
-    "desc": "Make games with your AI coding agent: 79 game-dev skills and a router for Godot, Unity, Unreal, Roblox, three.js, Phaser and 6 more engines. Checked on the real engines.",
-    "stars": 15208,
-    "created": "2026-06-24",
-    "ko": "AI와 함께 게임 만들기. 고도·유니티·로블록스·three.js 등 여러 게임 엔진용 스킬 79개"
-   },
-   {
     "repo": "genspark-ai/genoffice",
     "desc": "Free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML editors with a built-in AI agent, plus a `genoffice` CLI and agent skill so Claude Code, Codex and Cursor can create and",
-    "stars": 14816,
+    "stars": 15529,
     "created": "2026-07-31",
     "ko": "무료 AI 오피스. 문서·시트·슬라이드·PDF 편집기와, Claude가 이런 파일을 만들 수 있게 해 주는 스킬"
    },
    {
     "repo": "Jakeschincariol/instagram-agent-skill",
     "desc": "Thirteen Claude skills that run an Instagram account: Reels off 26 scored hook formulas, a viral research skill, a caption linter, and a humanizer. Free, MIT.",
-    "stars": 13260,
+    "stars": 13924,
     "created": "2026-09-13",
     "ko": "인스타그램 계정 운영용 Claude 스킬 13개. 릴스 첫마디 공식, 유행 조사, 글 다듬기"
    },
    {
     "repo": "patch-gg/pixelfx",
     "desc": "244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own.",
-    "stars": 12755,
+    "stars": 13473,
     "created": "2026-10-30",
     "ko": "코드로 만든 픽셀 아트 효과 244가지와, 나만의 효과를 만드는 Claude 스킬"
    },
    {
     "repo": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
     "desc": "Claude skills for SEO audits, keyword research, rank tracking, and AI referral analysis using the Ryze AI MCP connector.",
-    "stars": 11786,
+    "stars": 13076,
     "created": "2026-08-29",
     "ko": "검색 노출 점검, 키워드 조사, 검색 순위 추적용 Claude 스킬"
    },
    {
     "repo": "doorlessai/stickman-video-director",
     "desc": "AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT).",
-    "stars": 11683,
-    "created": "2026-08-03"
+    "stars": 12883,
+    "created": "2026-08-03",
+    "ko": "AI 에이전트 기술(Claude Code, Codex 등): 모든 스크립트를 얼굴 없는 YouTube, Shorts 및 TikTok용 애니메이션 스틱맨 비디오로 변환합니다. 음성 해설, 캡션, SFX가 포함된 20개 이상의 스타일. 무료 및 오픈 소스(MIT)."
    },
    {
     "repo": "Jakeschincariol/youtube-agent-skill",
     "desc": "Eleven Claude skills that run a YouTube channel: scripts off 21 hook formulas with a scored hook, title and thumbnail linted as one pairing, an edit decision list from your transcript, a retention rea",
-    "stars": 10005,
+    "stars": 10836,
     "created": "2026-09-16",
     "ko": "유튜브 채널 운영용 Claude 스킬 11개. 대본, 제목·썸네일 점검, 편집 목록 만들기"
+   },
+   {
+    "repo": "kaankiziltug/logo-design-skill",
+    "desc": "A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,400+ logo reference library.",
+    "stars": 9718,
+    "created": "2026-09-26",
+    "ko": "Claude, Gemini CLI, Codex 및 기타 AI 에이전트를 위한 포괄적인 로고 디자인 기술: 원리, 프로세스, SVG 제작, 테스트 도구 및 1,400개 이상의 로고 참조 라이브러리."
    }
   ],
   "MCP": [
    {
-    "repo": "xerj-org/xerj",
-    "desc": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory a",
-    "stars": 27218,
-    "created": "2026-06-30",
-    "ko": "코드·문서·PDF 등을 빠르게 찾아 주는 AI 검색 엔진이자 MCP 서버"
-   },
-   {
     "repo": "wrong-nebula/sculta",
     "desc": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
-    "stars": 25136,
+    "stars": 34253,
     "created": "2026-12-02",
     "ko": "AI가 쓰는 가벼운 3D 모델링 엔진 (MCP 서버 포함)"
    },
    {
+    "repo": "xerj-org/xerj",
+    "desc": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory a",
+    "stars": 27925,
+    "created": "2026-06-30",
+    "ko": "코드·문서·PDF 등을 빠르게 찾아 주는 AI 검색 엔진이자 MCP 서버"
+   },
+   {
     "repo": "tangency-labs/solidcraft",
     "desc": "SolidCraft: an open-source parametric 3D CAD application built in pure Rust. Desktop, web, and automation through MCP.",
-    "stars": 21475,
+    "stars": 22373,
     "created": "2026-10-07",
     "ko": "무료 3D 설계(CAD) 프로그램. MCP로 AI가 직접 3D 모델을 만들 수 있어요"
    },
    {
     "repo": "arjun988/blender-skills",
     "desc": "94 specialist Blender skills for Cursor, Claude Code, Kiro & Codex -> MCP-powered production pipeline from blockout to engine export.",
-    "stars": 7644,
+    "stars": 8820,
     "created": "2026-07-05",
     "ko": "블렌더(3D 프로그램)용 전문 스킬 94개. 밑그림부터 게임 엔진 내보내기까지"
    },
    {
     "repo": "EL4CTEO/fast-anything",
-    "desc": "Fix the 5% that's slow. Give it the command that feels slow: it profiles the run, tries changes in a private copy and proves the time saved, with the diff and the memory cost. CLI, MCP server and plug",
-    "stars": 7526,
-    "created": "2026-11-21"
+    "desc": "Find what's slow, test a fix in a private copy and prove the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.",
+    "stars": 8081,
+    "created": "2026-11-21",
+    "ko": "느린 점을 찾고, 개인 복사본에서 수정 사항을 테스트하고, 차이점과 메모리 비용을 통해 절약된 시간을 증명하십시오. CLI, MCP 서버 및 코딩 에이전트용 플러그인."
    },
    {
     "repo": "oomol-lab/open-connector",
     "desc": "Open-source auth gateway connecting 1700+ SaaS providers to AI agents through SDK, CLI, MCP, HTTP, and OpenAPI.",
-    "stars": 6386,
+    "stars": 6424,
     "created": "2026-06-29",
     "ko": "1700개가 넘는 온라인 서비스를 AI와 연결해 주는 관문 (MCP 포함)"
    },
    {
+    "repo": "punkpeye/awesome-remote-mcp-servers",
+    "desc": "A collection of remote MCP servers.",
+    "stars": 6291,
+    "created": "2026-09-08",
+    "ko": "원격 MCP 서버 모음입니다."
+   },
+   {
     "repo": "AhmadHassan-BTed/Jantt",
     "desc": "Free, open-source Gantt charts and roadmaps with built-in AI. No code, no paywalls: plan timelines, Kanban, dependencies, and budgets offline or in free cloud rooms, import/export MS Project and P6, o",
-    "stars": 6232,
+    "stars": 6222,
     "created": "2026-08-28",
     "ko": "AI가 들어 있는 무료 일정표(간트 차트)·로드맵 도구. 칸반, 예산 관리, 오프라인 사용 가능"
    },
    {
-    "repo": "totec448-spec/chat-on-steroids",
-    "desc": "Cross-platform local MCP capabilities for ChatGPT with Chrome integration, Goal, Compact & Resume, and durable multi-agent workflows.",
-    "stars": 5953,
-    "created": "2026-08-22",
-    "ko": "ChatGPT에 MCP 기능과 크롬 연결, 여러 AI가 나눠 일하는 기능을 더해 주는 도구"
-   },
-   {
-    "repo": "punkpeye/awesome-remote-mcp-servers",
-    "desc": "A collection of remote MCP servers.",
-    "stars": 5682,
-    "created": "2026-09-08"
-   },
-   {
     "repo": "INK-Q/agy-fast",
     "desc": "Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.",
-    "stars": 5615,
-    "created": "2026-11-19"
+    "stars": 6050,
+    "created": "2026-11-19",
+    "ko": "Google Antigravity용 비침습적 MCP 가속기 플러그인(CLI/Desktop/IDE): 기본 UI 또는 차이에 영향을 주지 않고 LLM 전환(-34%), 토큰 할당량(-31%) 및 업로드 트래픽(-40%)을 줄입니다."
+   },
+   {
+    "repo": "totec448-spec/chat-on-steroids",
+    "desc": "Cross-platform local MCP capabilities for ChatGPT with Chrome integration, Goal, Compact & Resume, and durable multi-agent workflows.",
+    "stars": 5978,
+    "created": "2026-08-22",
+    "ko": "ChatGPT에 MCP 기능과 크롬 연결, 여러 AI가 나눠 일하는 기능을 더해 주는 도구"
    }
   ]
  }
